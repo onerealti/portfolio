@@ -55,6 +55,21 @@
   bullets: ("Awarded 1st Place at the city-wide MAKEFORHYDERABAD Makeathon (organized by Titan & SIT Hyderabad) for autonomous robotics integration.", "Designed a hybrid 3mm steel chassis and custom 3D-printed modular articulated planar legs featuring passive compliance and internal wire routing channels.", "Validated structural load paths using Finite Element Analysis (FEA) under static vertical loads, bumps, and probe insertions with a minimum safety factor of 2.04.", "Integrated a local CNN weed classification model on NVIDIA Jetson Nano, achieving real-time inference (9.2 FPS) using TensorRT FP16 acceleration.", "Designed low-level kinematic control systems using an Arduino Due to orchestrate H-Bridge DC motor actuators and high-current ESCs."),
 )
 
+#proj-item(
+  title: "Enterprise Requirements Platform on Huawei Cloud",
+  skills: ("Huawei Cloud", "IBM Db2", "WebSphere Liberty", "Entra ID", "OpenLDAP"),
+  date: "Dec 2026",
+  bullets: ("Deployed IBM ELM 7.3 across three RHEL servers, with separate application and Db2 database subnets and no public IPs on the servers.", "Integrated Microsoft Entra ID single sign-on (OIDC) with a private OpenLDAP directory for users and roles.", "Routed outbound application traffic through a central cloud firewall and NAT gateway, and kept the database subnet off the internet.", "Automated encrypted Db2 backups to object storage, with logs shipped every 15 minutes, and verified them with a test restore and roll-forward.", "Wrote the high-level design, low-level design and as-built documentation."),
+)
+
+= CERTIFICATIONS
+#cert-item(
+  name: "IBM Engineering Requirements Management - DOORS Next v7.x Specialty",
+  issuer: "IBM Professional Certification",
+  date: "Oct 2026",
+  url: "https://www.credly.com/badges/94d06c0f-055c-4247-959d-53ef0ab50fb8",
+)
+
 = TOOLS & METHODS
 #skill-category(
   category: "Languages",

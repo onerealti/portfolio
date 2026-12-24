@@ -13,7 +13,7 @@
       "issuer": "IBM Professional Certification",
       "date": "Oct 2026",
       "url": "https://www.credly.com/badges/94d06c0f-055c-4247-959d-53ef0ab50fb8",
-      "profiles": ["infrastructure", "backend"]
+      "profiles": ["infrastructure", "backend", "distributed"]
     }
   ]
 }

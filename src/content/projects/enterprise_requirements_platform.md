@@ -9,7 +9,7 @@ bullets:
   - "Routed outbound application traffic through a central cloud firewall and NAT gateway, and kept the database subnet off the internet."
   - "Automated encrypted Db2 backups to object storage, with logs shipped every 15 minutes, and verified them with a test restore and roll-forward."
   - "Wrote the high-level design, low-level design and as-built documentation."
-profiles: ["infrastructure", "backend"]
+profiles: ["infrastructure", "backend", "distributed"]
 importance: 2
 draft: false
 ---

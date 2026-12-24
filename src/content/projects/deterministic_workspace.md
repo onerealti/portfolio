@@ -1,7 +1,6 @@
 ---
 title: "Deterministic Workspace Provisioning"
 description: "Infrastructure-as-code configuration pipelines for lightweight, reproducible Arch Linux desktop workstations using shell automation and Podman containers."
-repoURL: "https://github.com/onerealti/workspace-provisioning"
 date: "June 2025"
 skills: ["Bash", "Linux", "Arch Linux", "Podman", "Docker", "Git"]
 bullets:
