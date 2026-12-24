@@ -30,7 +30,7 @@ export const RESUME: Metadata = {
 
 export const BLOG: Metadata = {
   TITLE: "Blog & Research",
-  DESCRIPTION: "Technical articles on distributed systems, storage engine internals, and kernel development.",
+  DESCRIPTION: "Technical articles on LLM cluster orchestration, GPU scheduling, and edge AI inference with TensorRT.",
 };
 
 export const PROJECTS: Metadata = {
