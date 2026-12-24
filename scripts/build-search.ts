@@ -16,7 +16,7 @@ const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 if (!fs.existsSync(PUBLIC_DIR)) fs.mkdirSync(PUBLIC_DIR);
 
-function parseMarkdownFrontmatter<T>(filePath: string, schema: z.ZodTypeAny): T {
+function parseMarkdownFrontmatter<T>(filePath: string, schema: z.ZodType): T {
   const content = fs.readFileSync(filePath, "utf-8");
   const parts = content.split(/^---$/m);
   if (parts.length < 3) {

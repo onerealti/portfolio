@@ -15,7 +15,7 @@ const CONTENT_DIR = path.join(process.cwd(), "src/content");
 
 interface CollectionConfig {
   dirName: string;
-  schema: z.ZodSchema;
+  schema: z.ZodType;
   isJson: boolean;
 }
 

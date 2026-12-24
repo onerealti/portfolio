@@ -26,7 +26,7 @@ const PUBLIC_DIR = path.join(process.cwd(), "public");
 if (!fs.existsSync(RESUME_DIR)) fs.mkdirSync(RESUME_DIR);
 if (!fs.existsSync(PUBLIC_DIR)) fs.mkdirSync(PUBLIC_DIR);
 
-function parseMarkdownFrontmatter<T>(filePath: string, schema: z.ZodTypeAny): T {
+function parseMarkdownFrontmatter<T>(filePath: string, schema: z.ZodType): T {
   const content = fs.readFileSync(filePath, "utf-8");
   const parts = content.split(/^---$/m);
   if (parts.length < 3) {
@@ -37,7 +37,7 @@ function parseMarkdownFrontmatter<T>(filePath: string, schema: z.ZodTypeAny): T 
   return schema.parse(parsed) as T;
 }
 
-function loadJSON<T>(filePath: string, schema: z.ZodTypeAny): T {
+function loadJSON<T>(filePath: string, schema: z.ZodType): T {
   const raw = fs.readFileSync(filePath, "utf-8");
   const parsed = JSON.parse(raw);
   return schema.parse(parsed) as T;
