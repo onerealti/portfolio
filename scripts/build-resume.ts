@@ -159,6 +159,20 @@ function generateTypstMarkup(variant: string): string {
 \n`;
   });
 
+  const certifications = profile.certifications.filter(c => c.profiles.includes(variant));
+  if (certifications.length > 0) {
+    markup += `= CERTIFICATIONS\n`;
+    certifications.forEach(cert => {
+      markup += `#cert-item(
+  name: "${cert.name}",
+  issuer: "${cert.issuer}",
+  date: "${cert.date}",
+  url: "${cert.url}",
+)
+\n`;
+    });
+  }
+
   markup += `= TOOLS & METHODS\n`;
   const categoryOrder = ["Languages", "Systems", "ML/Edge Computing", "Hardware & Interfaces"];
   const sortedCategories = Object.keys(skillsByCategory).sort((a, b) => {

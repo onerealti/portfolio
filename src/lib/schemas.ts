@@ -9,6 +9,13 @@ export const ProfileSchema = z.object({
   github: z.url(),
   linkedin: z.url(),
   summary: z.string(),
+  certifications: z.array(z.object({
+    name: z.string(),
+    issuer: z.string(),
+    date: z.string(),
+    url: z.url(),
+    profiles: z.array(z.string()),
+  })),
 });
 
 export const ExperienceSchema = z.object({
