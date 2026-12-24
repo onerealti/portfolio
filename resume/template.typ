@@ -40,7 +40,7 @@
     #block(spacing: 2pt)[
       #text(size: 18pt, weight: "bold", tracking: 0.5pt)[#name] \
       #v(1pt)
-      #text(size: 10pt, weight: "medium", fill: rgb("#1e3a8a"), tracking: 0.25pt)[#title]
+      #text(size: 10pt, weight: "regular", fill: rgb("#1e3a8a"), tracking: 0.25pt)[#title]
     ]
     #v(1pt)
     
