@@ -1,8 +1,8 @@
 ---
 title: "Smart Agri Four-Legged Bot (SAFL-B)"
 description: "A precision agriculture quadruped wheeled rover featuring real-time TensorRT weed detection, FEA structural validation, and multi-sensor telemetry."
-repoURL: "https://github.com/onerealti/safl-b"
-demoURL: "https://onerealti.github.io/astro-safl/"
+repoURL: "https://github.com/onerealti/astro-safl"
+demoURL: "https://safl.murtaza.rocks/"
 date: "May 2026"
 skills: ["C", "Python", "TensorRT", "NVIDIA Jetson Nano", "Arduino Due", "SolidWorks", "FEA", "UART/Serial"]
 bullets:

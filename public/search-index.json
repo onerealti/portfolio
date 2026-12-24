@@ -44,6 +44,20 @@
     ]
   },
   {
+    "id": "exam_timetable_planner",
+    "title": "MJCET Exam Timetable Planner",
+    "description": "An unofficial exam planner for MJCET's B.E. Class of 2028 that merges backlog papers into the main timetable and flags clashes.",
+    "category": "project",
+    "url": "/projects/exam_timetable_planner",
+    "date": "December 2025",
+    "tags": [
+      "Astro",
+      "JavaScript",
+      "YAML",
+      "CSS"
+    ]
+  },
+  {
     "id": "safl_b",
     "title": "Smart Agri Four-Legged Bot (SAFL-B)",
     "description": "A precision agriculture quadruped wheeled rover featuring real-time TensorRT weed detection, FEA structural validation, and multi-sensor telemetry.",
