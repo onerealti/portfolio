@@ -9,7 +9,7 @@ bullets:
   - "Configured layered build pipelines to build reproducible container environments, separating high-current ML layers from system packages."
   - "Automated dependency setups, window manager configurations (i3wm), and performance optimizations for Intel/NVIDIA drivers."
 profiles: ["infrastructure", "backend"]
-importance: 2
+importance: 3
 draft: false
 ---
 ### Project Overview

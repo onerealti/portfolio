@@ -44,6 +44,21 @@
     ]
   },
   {
+    "id": "enterprise_requirements_platform",
+    "title": "Enterprise Requirements Platform on Huawei Cloud",
+    "description": "Deployment of IBM Engineering Lifecycle Management 7.3 (DOORS Next) for an engineering consultancy.",
+    "category": "project",
+    "url": "/projects/enterprise_requirements_platform",
+    "date": "Dec 2026",
+    "tags": [
+      "Huawei Cloud",
+      "IBM Db2",
+      "WebSphere Liberty",
+      "Entra ID",
+      "OpenLDAP"
+    ]
+  },
+  {
     "id": "exam_timetable_planner",
     "title": "MJCET Exam Timetable Planner",
     "description": "An unofficial exam planner for MJCET's B.E. Class of 2028 that merges backlog papers into the main timetable and flags clashes.",

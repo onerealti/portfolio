@@ -141,6 +141,18 @@
   ]
 }
 
+// Helper for certifications
+#let cert-item(
+  name: "",
+  issuer: "",
+  date: "",
+  url: ""
+) = {
+  block(width: 100%, spacing: 4pt)[
+    #link(url)[#strong(name)] #h(4pt) | #h(4pt) #text(size: 8.5pt, fill: rgb("#475569"))[#issuer] #box(width: 1fr) #strong(date)
+  ]
+}
+
 // Helper for skill categories
 #let skill-category(
   category: "",

@@ -64,10 +64,25 @@
 )
 
 #proj-item(
+  title: "Enterprise Requirements Platform on Huawei Cloud",
+  skills: ("Huawei Cloud", "IBM Db2", "WebSphere Liberty", "Entra ID", "OpenLDAP"),
+  date: "Dec 2026",
+  bullets: ("Deployed IBM ELM 7.3 across three RHEL servers, with separate application and Db2 database subnets and no public IPs on the servers.", "Integrated Microsoft Entra ID single sign-on (OIDC) with a private OpenLDAP directory for users and roles.", "Routed outbound application traffic through a central cloud firewall and NAT gateway, and kept the database subnet off the internet.", "Automated encrypted Db2 backups to object storage, with logs shipped every 15 minutes, and verified them with a test restore and roll-forward.", "Wrote the high-level design, low-level design and as-built documentation."),
+)
+
+#proj-item(
   title: "Deterministic Workspace Provisioning",
   skills: ("Bash", "Linux", "Arch Linux", "Podman", "Docker", "Git"),
   date: "June 2025",
   bullets: ("Built automated provisioning scripts for lightweight developer workstation deployment using Arch Linux and custom dotfiles.", "Configured layered build pipelines to build reproducible container environments, separating high-current ML layers from system packages.", "Automated dependency setups, window manager configurations (i3wm), and performance optimizations for Intel/NVIDIA drivers."),
+)
+
+= CERTIFICATIONS
+#cert-item(
+  name: "IBM Engineering Requirements Management - DOORS Next v7.x Specialty",
+  issuer: "IBM Professional Certification",
+  date: "Oct 2026",
+  url: "https://www.credly.com/badges/94d06c0f-055c-4247-959d-53ef0ab50fb8",
 )
 
 = TOOLS & METHODS
