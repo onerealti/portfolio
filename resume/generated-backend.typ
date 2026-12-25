@@ -92,14 +92,6 @@
   bullets: ("Designing and implementing a system to verify digital media provenance using blockchain and decentralized storage.", "Integrating AI modules for manipulation detection and automated claim extraction.", "Developing media provenance infrastructure using distributed storage systems including IPFS and Arweave.", "Building concurrent ingestion pipelines and immutable audit logging mechanisms for ML-based verification workflows."),
 )
 
-#exp-item(
-  company: "Horizon Research Group",
-  role: "Technical Contributor (AI & ML)",
-  location: "Remote",
-  date: "April 2025 -- July 2025",
-  bullets: ("Contributed technical research regarding AI/ML workloads and inference performance metrics.", "Investigated distributed scheduling strategies and model routing logic for scale-out neural architectures."),
-)
-
 = TECHNICAL SKILLS
 #skill-category(
   category: "Cloud & IAM",
