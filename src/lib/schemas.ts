@@ -49,6 +49,7 @@ export const ProjectSchema = z.object({
   demoURL: z.url().optional(),
   bigTitle: z.string().optional(), // set with cover to feature on the homepage
   cover: z.string().optional(),
+  coverMobile: z.string().optional(),
   coverAlt: z.string().optional(),
   date: z.string(),
   skills: z.array(z.string()),

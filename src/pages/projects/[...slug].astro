@@ -12,7 +12,7 @@ const { data } = project;
 const { Content } = await render(project);
 ---
 
-<PageLayout title={data.title} eyebrow={`Project, ${data.date}`} description={data.description} cover={data.cover} coverAlt={data.coverAlt}>
+<PageLayout title={data.title} eyebrow={`Project, ${data.date}`} description={data.description} cover={data.cover} coverMobile={data.coverMobile} coverAlt={data.coverAlt}>
   <Fragment slot="links">
     <p class="tags">{data.skills.join(" · ")}</p>
     {(data.demoURL || data.repoURL) && (

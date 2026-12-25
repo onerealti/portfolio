@@ -1,10 +1,11 @@
 ---
-title: "Smart Agri Four-Legged Bot (SAFL-B)"
+title: "Smart Agri Four-Legged Bot"
 description: "An award-winning farm robot with on-device weed detection, simulated chassis loads and soil sensing."
 repoURL: "https://github.com/onerealti/astro-safl"
 demoURL: "https://safl.murtaza.rocks/"
 bigTitle: "Robot"
 cover: "/covers/safl.jpg"
+coverMobile: "/covers/safl-mobile.jpg"
 coverAlt: "The four-legged wheeled farm robot with its electronics exposed."
 date: "May 2026"
 skills: ["Jetson Nano", "TensorRT", "Python", "C"]

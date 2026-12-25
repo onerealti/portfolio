@@ -5,6 +5,7 @@ repoURL: "https://github.com/mjcet-acm/acm-website"
 demoURL: "https://mjcet.acm.org/"
 bigTitle: "CI/CD"
 cover: "/covers/acm.svg"
+coverMobile: "/covers/acm-mobile.svg"
 coverAlt: "Pipeline diagram: test, staging, approval, backup, then release, with a health check that rolls back a failed release."
 date: "Dec 2026"
 skills: ["GitHub Actions", "Bash", "Linux", "PostgreSQL", "Next.js"]

@@ -62,7 +62,7 @@
 )
 
 #proj-item(
-  title: "Smart Agri Four-Legged Bot (SAFL-B)",
+  title: "Smart Agri Four-Legged Bot",
   skills: ("Jetson Nano", "TensorRT", "Python", "C"),
   date: "May 2026",
   bullets: ("Led electronics, control software and edge ML in a five-person team that won 1st place at the MAKEFORHYDERABAD Makeathon.", "Deployed CNN weed classification on an NVIDIA Jetson Nano with TensorRT (FP16), alongside Arduino Due motor control and soil sensing."),

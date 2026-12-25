@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import Cover from "@components/Cover.astro";
 import Footer from "@components/Footer.astro";
 import { NAV, SITE_NAME } from "@consts";
 
@@ -8,10 +9,11 @@ type Props = {
   description: string;
   eyebrow?: string;
   cover?: string;
+  coverMobile?: string;
   coverAlt?: string;
 };
 
-const { title, description, eyebrow, cover, coverAlt } = Astro.props;
+const { title, description, eyebrow, cover, coverMobile, coverAlt } = Astro.props;
 ---
 
 <BaseLayout title={`${title} | ${SITE_NAME}`} description={description}>
@@ -25,7 +27,7 @@ const { title, description, eyebrow, cover, coverAlt } = Astro.props;
       </nav>
     </header>
     <main>
-      {cover && <img class="page-hero" src={cover} alt={coverAlt} width="1200" height="560" />}
+      {cover && <Cover class="page-hero" src={cover} mobile={coverMobile} alt={coverAlt} />}
       <div class="page-head">
         {eyebrow && <p class="italic">{eyebrow}</p>}
         <h1 class:list={{ long: title.length > 20 }}>{title}</h1>

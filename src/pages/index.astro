@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import Cover from "@components/Cover.astro";
 import { NAV } from "@consts";
 import { getExperience, getProjects } from "@lib/content";
 
@@ -34,7 +35,7 @@ const experience = await getExperience();
         <article class="feature">
           <div class="feature-title" aria-hidden="true">{data.bigTitle}</div>
           <div class="feature-meta italic"><span>Featured project</span><span>{data.date}</span></div>
-          <img src={data.cover} alt={data.coverAlt} width="1200" height="560" />
+          <Cover src={data.cover!} mobile={data.coverMobile} alt={data.coverAlt} />
           <h2><a href={`/projects/${id}`}>{data.title}</a></h2>
           <p>{data.description}</p>
           <p class="tags">{data.skills.join(" · ")}</p>
