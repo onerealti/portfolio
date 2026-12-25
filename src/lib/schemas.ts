@@ -27,7 +27,7 @@ export const ExperienceSchema = z.object({
   description: z.string().optional(),
   bullets: z.array(z.string()),
   skills: z.array(z.string()),
-  profiles: z.array(z.string()), // e.g. ["backend", "distributed", "ml", "infrastructure"]
+  profiles: z.array(z.string()), // e.g. ["elm", "infrastructure", "backend"]
   importance: z.number().optional().default(10),
 });
 

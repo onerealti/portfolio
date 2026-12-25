@@ -8,6 +8,6 @@ bullets:
   - "Contributed technical research regarding AI/ML workloads and inference performance metrics."
   - "Investigated distributed scheduling strategies and model routing logic for scale-out neural architectures."
 skills: ["Python", "ML Systems", "Research Methods"]
-profiles: ["ml", "backend"]
-importance: 3
+profiles: ["backend"]
+importance: 5
 ---

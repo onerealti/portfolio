@@ -10,17 +10,17 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Murtaza Ahmed - Systems & ML Infrastructure Engineer. Portfolio focusing on AI workloads scheduling, GPU cluster orchestration, and embedded systems.",
+  DESCRIPTION: "Murtaza Ahmed - IBM ELM and DOORS Next deployment, cloud infrastructure and single sign-on. IBM certified in DOORS Next v7.x.",
 };
 
 export const ABOUT: Metadata = {
   TITLE: "About",
-  DESCRIPTION: "Academic background, research work, and engineering competencies.",
+  DESCRIPTION: "IBM ELM and DOORS Next experience, certification, skills and education.",
 };
 
 export const WORK: Metadata = {
   TITLE: "Work",
-  DESCRIPTION: "Professional roles, edge AI research positions, and software engineering experience.",
+  DESCRIPTION: "Infrastructure consulting, engineering research and software experience.",
 };
 
 export const RESUME: Metadata = {
@@ -35,7 +35,7 @@ export const BLOG: Metadata = {
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "Robotics systems integration, workspace provisioning pipelines, and software tools.",
+  DESCRIPTION: "IBM ELM deployment on Huawei Cloud, robotics systems integration, and software tools.",
 };
 
 export const OPEN_SOURCE: Metadata = {

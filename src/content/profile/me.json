@@ -1,19 +1,19 @@
 {
   "name": "Murtaza Ahmed",
-  "title": "Undergrad Engineer | Distributed Systems, ML Systems & Infra",
+  "title": "IBM ELM & DOORS Next | Cloud Infrastructure",
   "email": "murtazaofficial@protonmail.com",
   "phone": "+91 9390341984",
   "website": "https://murtaza.rocks",
   "github": "https://github.com/onerealti",
   "linkedin": "https://www.linkedin.com/in/murahmed",
-  "summary": "I'm a systems engineer and undergraduate researcher focused on building the future of AI infrastructure. I design resilient cluster orchestration policy engines, optimize edge computer vision pipelines, and build custom hardware platforms. Welcome to my digital workspace—feel free to check out my latest research, open-source projects, or download my typeset resumes!",
+  "summary": "I deploy and integrate IBM Engineering Lifecycle Management (ELM) and DOORS Next, from cloud network and database to single sign-on, backups and design documentation. I'm IBM certified in DOORS Next v7.x and studying mechanical engineering.",
   "certifications": [
     {
       "name": "IBM Engineering Requirements Management - DOORS Next v7.x Specialty",
       "issuer": "IBM Professional Certification",
       "date": "Oct 2026",
       "url": "https://www.credly.com/badges/94d06c0f-055c-4247-959d-53ef0ab50fb8",
-      "profiles": ["infrastructure", "backend", "distributed"]
+      "profiles": ["elm", "infrastructure", "backend"]
     }
   ]
 }

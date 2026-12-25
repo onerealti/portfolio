@@ -8,6 +8,6 @@ bullets:
   - "Migrated client applications to containerized Linux deployment environments with automated CI/CD workflows."
   - "Designed backend APIs and optimized PostgreSQL schemas for improved concurrency and deployment reliability."
 skills: ["Python", "PostgreSQL", "Linux", "Docker", "Git", "Bash"]
-profiles: ["backend", "infrastructure"]
-importance: 5
+profiles: ["elm", "infrastructure", "backend"]
+importance: 1
 ---

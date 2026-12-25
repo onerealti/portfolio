@@ -10,7 +10,7 @@ import { SITE, HOME, SOCIALS } from "@consts";
 const profiles = await getCollection("profile");
 const profile = profiles[0]?.data || {
   name: SITE.NAME,
-  title: "Systems Engineer",
+  title: "IBM ELM & DOORS Next",
   summary: "Welcome to my portfolio.",
   email: SITE.EMAIL,
   github: "https://github.com",
@@ -55,16 +55,16 @@ const experiences = (await getCollection("experience"))
       <section class="animate space-y-6">
         <div class="flex flex-wrap gap-y-2 items-center justify-between">
           <h5 class="font-semibold text-black dark:text-white">
-            Latest writing
+            Projects
           </h5>
-          <Link href="/blog">
-            See all posts
+          <Link href="/projects">
+            See all projects
           </Link>
         </div>
         <ul class="flex flex-col gap-4">
-          {writing.map(post => (
+          {projects.map(project => (
             <li>
-              <ArrowCard entry={post} />
+              <ArrowCard entry={project} />
             </li>
           ))}
         </ul>
@@ -108,16 +108,16 @@ const experiences = (await getCollection("experience"))
       <section class="animate space-y-6">
         <div class="flex flex-wrap gap-y-2 items-center justify-between">
           <h5 class="font-semibold text-black dark:text-white">
-            Recent projects
+            Latest writing
           </h5>
-          <Link href="/projects">
-            See all projects
+          <Link href="/blog">
+            See all posts
           </Link>
         </div>
         <ul class="flex flex-col gap-4">
-          {projects.map(project => (
+          {writing.map(post => (
             <li>
-              <ArrowCard entry={project} />
+              <ArrowCard entry={post} />
             </li>
           ))}
         </ul>
@@ -129,7 +129,7 @@ const experiences = (await getCollection("experience"))
         </h5>
         <article>
           <p>
-            If you want to get in touch with me about database systems, distributed infrastructure, or systems research, feel free to reach out.
+            If you want to get in touch with me about IBM ELM, DOORS Next, or cloud infrastructure, feel free to reach out.
           </p>
         </article>
         <ul class="flex flex-wrap gap-2">

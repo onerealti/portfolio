@@ -3,10 +3,9 @@
   "category": "Languages",
   "level": "Expert",
   "profiles": [
+    "elm",
     "backend",
-    "distributed",
-    "infrastructure",
-    "ml"
+    "infrastructure"
   ],
   "importance": 2
 }

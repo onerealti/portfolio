@@ -9,7 +9,7 @@ import { ABOUT, SITE } from "@consts";
 const profiles = await getCollection("profile");
 const profile = profiles[0]?.data || {
   name: SITE.NAME,
-  title: "Systems Engineer",
+  title: "IBM ELM & DOORS Next",
   summary: "Welcome to my portfolio.",
   certifications: [],
 };
@@ -40,10 +40,13 @@ skillsList.forEach(skill => {
           About Me
         </h3>
         <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          I am {profile.name}, an engineering student at Muffakham Jah College of Engineering & Technology (Osmania University) specializing in AI infrastructure, GPU cluster orchestration, and embedded edge AI systems. I work at the intersection of resource scheduling, hardware-aware resource allocation, and real-time inference pipelines.
+          I am {profile.name}. I deploy and integrate IBM Engineering Lifecycle Management (ELM) and DOORS Next, the tools engineering teams use to manage requirements. I hold IBM's DOORS Next v7.x Specialty certification.
         </p>
         <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          My primary research and engineering focus is on optimizing computer vision pipelines using TensorRT on constrained compute environments (like NVIDIA Jetson platforms) and building resilient, multi-objective policy engines for heterogeneous LLM cluster orchestration.
+          My <Link href="/projects/enterprise_requirements_platform">recent ELM 7.3 deployment</Link> on Huawei Cloud covered the network, Db2 database, Microsoft Entra ID single sign-on, backups and design documentation.
+        </p>
+        <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
+          I am also studying mechanical engineering at Muffakham Jah College of Engineering & Technology (Osmania University), where I work on an agricultural robot and edge AI research.
         </p>
       </section>
 

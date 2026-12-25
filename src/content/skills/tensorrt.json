@@ -2,9 +2,6 @@
   "name": "TensorRT",
   "category": "ML/Edge Computing",
   "level": "Advanced",
-  "profiles": [
-    "ml",
-    "distributed"
-  ],
+  "profiles": [],
   "importance": 1
 }

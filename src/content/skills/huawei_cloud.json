@@ -1,0 +1,10 @@
+{
+  "name": "Huawei Cloud",
+  "category": "ELM & Enterprise Infrastructure",
+  "profiles": [
+    "elm",
+    "infrastructure",
+    "backend"
+  ],
+  "importance": 0.3
+}

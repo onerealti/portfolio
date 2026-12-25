@@ -3,8 +3,8 @@
   "category": "Languages",
   "level": "Advanced",
   "profiles": [
+    "elm",
     "backend",
-    "distributed",
     "infrastructure"
   ],
   "importance": 4

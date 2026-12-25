@@ -3,10 +3,9 @@
   "category": "Systems",
   "level": "Proficient",
   "profiles": [
+    "elm",
     "backend",
-    "distributed",
-    "infrastructure",
-    "ml"
+    "infrastructure"
   ],
   "importance": 4
 }
