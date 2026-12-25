@@ -1,45 +1,45 @@
 ---
 title: "Modern Web App on Shared cPanel Hosting"
-description: "Running my ACM chapter's Next.js and PostgreSQL site on traditional shared hosting, with the release safety of a modern platform built by hand."
+description: "Infrastructure, access control and integration work behind my ACM chapter's website, on traditional shared hosting."
 repoURL: "https://github.com/mjcet-acm/acm-website"
 demoURL: "https://mjcet.acm.org/"
 date: "Dec 2026"
-skills: ["Linux", "Bash", "GitHub Actions", "PostgreSQL", "Next.js"]
+skills: ["Linux", "Bash", "GitHub Actions", "PostgreSQL", "Access Control"]
 bullets:
-  - "Ran a Next.js, Payload CMS and PostgreSQL site on ACM's shared cPanel hosting, without Docker, root access or a managed platform."
-  - "Built staging, approved production deploys, pre-release backups and automatic rollback using Bash, SSH and GitHub Actions."
-  - "Fixed a health check that the old version could answer after a release, by checking which release each running process belonged to."
-  - "Limited the deploy SSH key to release commands, tested a database restore, and wrote the handover guide for future officers."
+  - "Infrastructure: ran a Next.js and PostgreSQL site on shared cPanel hosting, with staging and production but no Docker or root access."
+  - "Identity and access: added owner, editor and viewer roles with sign-in lockout, and limited the deploy SSH key to release commands."
+  - "Integration: connected GitHub Actions, the host's LiteSpeed web server, PostgreSQL and email into one tested release process."
+  - "Reliability: automated backups, health checks and rollback, tested a database restore, and wrote the handover guide."
 profiles: ["elm", "infrastructure", "backend"]
 importance: 2
 draft: false
 ---
-### The Unusual Part
+### Overview
 
-A site like this would usually go on a platform like Vercel, or in Docker containers on a cloud server. This one runs on **shared cPanel hosting**, the kind better known for WordPress and PHP sites.
+A site like this would usually go on a platform like Vercel, or in Docker containers on a cloud server. This one runs on the **shared cPanel hosting** ACM provides to its student chapters, the kind better known for WordPress. As the chapter's Vice-Tech Captain, I built the parts a modern platform would normally provide.
 
-That is the hosting ACM provides to its student chapters, and it comes with the official mjcet.acm.org address. An earlier plan used cloud servers and a tunnel. I moved to the hosting the chapter already had, then built the missing pieces myself. I did this as the chapter's Vice-Tech Captain.
+### Infrastructure
 
-### Mainstream vs. This Setup
+* **Two environments:** staging and production each have their own app folder and database.
+* **Builds off the server:** a build needs about 3 GB of memory, so GitHub Actions does it and the server only receives finished releases.
+* **Quick switching:** each release has its own dated folder, and one link points to the live version.
 
-| Need | Usual approach | What I built |
-| --- | --- | --- |
-| Run the app | Container or managed platform | A small launcher started by the host's LiteSpeed web server |
-| Build | On the platform | In GitHub Actions, because a build needs about 3 GB of memory |
-| Release | Platform deploy button | Dated folders and one link that points to the live version |
-| Undo | Platform rollback | A script that returns to the previous folder if the health check fails |
-| Deploy access | Platform token | An SSH key that can only upload, activate and check a release |
-| Backups | Managed database backups | Nightly and pre-release PostgreSQL dumps, kept for 14 days |
-| Monitoring | Hosted service | A scheduled check every five minutes, with email alerts |
+### Identity and Access
 
-### What Broke Along the Way
+* **Roles:** owners manage people and settings, editors publish, and viewers can only look. Officers never need server access.
+* **Sign-in protection:** accounts lock after five failed attempts, sessions expire after eight hours, and owners can deactivate people who leave.
+* **Limited deploy key:** the key GitHub uses can only upload, activate and check a release. Anything else is refused and logged.
 
-**The app would not start.** It ran from the command line but crashed under the host's web server, which could not load packages from pnpm's default folder layout. Replacing the links with real files did not help. Switching to a flat package layout did.
+### Systems Integration
 
-**The health check could be fooled.** After a release, the web server could keep the old process running for a while, so the **old** version could answer the check for the new one. In one staging test it was still running 39 seconds after the switch was reported healthy. The script now checks which release folder every running app process belongs to before it trusts an answer.
+The release process connects GitHub Actions, SSH, the host's LiteSpeed web server, Node.js, PostgreSQL and email. Two problems only appeared where those pieces met:
 
-### The Trade-off
+* **The app would not start.** It ran from the command line but crashed under the web server, which could not load packages from pnpm's default folder layout. Switching to a flat layout fixed it.
+* **The health check could be fooled.** After a release, the old version could keep running and answer the check meant for the new one. The script now confirms which release every running app process belongs to.
 
-This approach fits what the chapter already has, and officers can run the site from its admin panel without touching the server. The cost is that the scripts are ours to maintain, the host controls the PostgreSQL version, and there is one server rather than several.
+### Reliability and Handover
 
-That is why the project includes deploy script tests, a tested database restore and a handover guide for the next team.
+* **Before a release:** the server backs up the database, and stops if the backup fails.
+* **After a release:** a failed health check brings the previous version back.
+* **Every day:** backups run nightly, and a health check runs every five minutes with email alerts.
+* **For the next team:** I tested a database restore and wrote a guide to running, restoring and handing over the site.

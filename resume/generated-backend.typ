@@ -40,9 +40,9 @@
 
 #proj-item(
   title: "Modern Web App on Shared cPanel Hosting",
-  skills: ("Linux", "Bash", "GitHub Actions", "PostgreSQL", "Next.js"),
+  skills: ("Linux", "Bash", "GitHub Actions", "PostgreSQL", "Access Control"),
   date: "Dec 2026",
-  bullets: ("Ran a Next.js, Payload CMS and PostgreSQL site on ACM's shared cPanel hosting, without Docker, root access or a managed platform.", "Built staging, approved production deploys, pre-release backups and automatic rollback using Bash, SSH and GitHub Actions.", "Fixed a health check that the old version could answer after a release, by checking which release each running process belonged to.", "Limited the deploy SSH key to release commands, tested a database restore, and wrote the handover guide for future officers."),
+  bullets: ("Infrastructure: ran a Next.js and PostgreSQL site on shared cPanel hosting, with staging and production but no Docker or root access.", "Identity and access: added owner, editor and viewer roles with sign-in lockout, and limited the deploy SSH key to release commands.", "Integration: connected GitHub Actions, the host's LiteSpeed web server, PostgreSQL and email into one tested release process.", "Reliability: automated backups, health checks and rollback, tested a database restore, and wrote the handover guide."),
 )
 
 #proj-item(

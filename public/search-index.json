@@ -30,7 +30,7 @@
   {
     "id": "acm_chapter_website",
     "title": "Modern Web App on Shared cPanel Hosting",
-    "description": "Running my ACM chapter's Next.js and PostgreSQL site on traditional shared hosting, with the release safety of a modern platform built by hand.",
+    "description": "Infrastructure, access control and integration work behind my ACM chapter's website, on traditional shared hosting.",
     "category": "project",
     "url": "/projects/acm_chapter_website",
     "date": "Dec 2026",
@@ -39,7 +39,7 @@
       "Bash",
       "GitHub Actions",
       "PostgreSQL",
-      "Next.js"
+      "Access Control"
     ]
   },
   {
