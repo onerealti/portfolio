@@ -1,6 +1,6 @@
 {
   "name": "RHEL",
-  "category": "ELM & Enterprise Infrastructure",
+  "category": "Enterprise Infrastructure",
   "profiles": [
     "elm",
     "infrastructure",

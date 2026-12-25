@@ -176,7 +176,7 @@ function generateTypstMarkup(variant: string): string {
   });
 
   markup += `= TOOLS & METHODS\n`;
-  const categoryOrder = ["ELM & Enterprise Infrastructure", "Languages", "Systems", "ML/Edge Computing", "Hardware & Interfaces"];
+  const categoryOrder = ["Enterprise Infrastructure", "Languages", "Systems", "ML/Edge Computing", "Hardware & Interfaces"];
   const sortedCategories = Object.keys(skillsByCategory).sort((a, b) => {
     return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
   });

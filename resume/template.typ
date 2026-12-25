@@ -160,7 +160,7 @@
 ) = {
   block(width: 100%, spacing: 3pt)[
     #grid(
-      columns: (165pt, 1fr),
+      columns: (130pt, 1fr),
       [*#category:*],
       [#items.join(", ")]
     )

@@ -1,6 +1,6 @@
 {
   "name": "Huawei Cloud",
-  "category": "ELM & Enterprise Infrastructure",
+  "category": "Enterprise Infrastructure",
   "profiles": [
     "elm",
     "infrastructure",

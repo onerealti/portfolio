@@ -1,12 +1,12 @@
 {
   "name": "Murtaza Ahmed",
-  "title": "IBM ELM & DOORS Next | Cloud Infrastructure",
+  "title": "Cloud Infrastructure, Identity & Systems Integration",
   "email": "murtazaofficial@protonmail.com",
   "phone": "+91 9390341984",
   "website": "https://murtaza.rocks",
   "github": "https://github.com/onerealti",
   "linkedin": "https://www.linkedin.com/in/murahmed",
-  "summary": "I deploy and integrate IBM Engineering Lifecycle Management (ELM) and DOORS Next, from cloud network and database to single sign-on, backups and design documentation. I'm IBM certified in DOORS Next v7.x and studying mechanical engineering.",
+  "summary": "I take complex enterprise systems from design to working deployment: cloud networks, single sign-on, databases, backups, and the documentation to run them. Most recently I deployed IBM's requirements management platform for an engineering consultancy. I'm also studying mechanical engineering and build robots.",
   "certifications": [
     {
       "name": "IBM Engineering Requirements Management - DOORS Next v7.x Specialty",

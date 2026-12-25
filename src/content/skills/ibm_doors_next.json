@@ -1,6 +1,6 @@
 {
   "name": "IBM ELM / DOORS Next",
-  "category": "ELM & Enterprise Infrastructure",
+  "category": "Enterprise Infrastructure",
   "profiles": [
     "elm",
     "infrastructure",

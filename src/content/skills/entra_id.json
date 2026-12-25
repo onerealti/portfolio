@@ -1,6 +1,6 @@
 {
   "name": "Entra ID (OIDC)",
-  "category": "ELM & Enterprise Infrastructure",
+  "category": "Enterprise Infrastructure",
   "profiles": [
     "elm",
     "infrastructure",

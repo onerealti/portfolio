@@ -10,12 +10,12 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Murtaza Ahmed - IBM ELM and DOORS Next deployment, cloud infrastructure and single sign-on. IBM certified in DOORS Next v7.x.",
+  DESCRIPTION: "Murtaza Ahmed - cloud infrastructure, identity and systems integration. I take enterprise systems from design to working deployment.",
 };
 
 export const ABOUT: Metadata = {
   TITLE: "About",
-  DESCRIPTION: "IBM ELM and DOORS Next experience, certification, skills and education.",
+  DESCRIPTION: "What I do, plus my skills, education and certification.",
 };
 
 export const WORK: Metadata = {
@@ -35,7 +35,7 @@ export const BLOG: Metadata = {
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "IBM ELM deployment on Huawei Cloud, robotics systems integration, and software tools.",
+  DESCRIPTION: "Enterprise cloud deployment, robotics systems integration, and software tools.",
 };
 
 export const OPEN_SOURCE: Metadata = {

@@ -1,6 +1,6 @@
 {
   "name": "IBM Db2",
-  "category": "ELM & Enterprise Infrastructure",
+  "category": "Enterprise Infrastructure",
   "profiles": [
     "elm",
     "infrastructure",
