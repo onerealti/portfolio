@@ -29,15 +29,15 @@
   },
   {
     "id": "acm_chapter_website",
-    "title": "ACM Chapter Website: Deployment & Operations",
-    "description": "The release pipeline, server security, backups and monitoring behind my college ACM chapter's official website.",
+    "title": "Modern Web App on Shared cPanel Hosting",
+    "description": "Running my ACM chapter's Next.js and PostgreSQL site on traditional shared hosting, with the release safety of a modern platform built by hand.",
     "category": "project",
     "url": "/projects/acm_chapter_website",
     "date": "Dec 2026",
     "tags": [
-      "GitHub Actions",
-      "Bash",
       "Linux",
+      "Bash",
+      "GitHub Actions",
       "PostgreSQL",
       "Next.js"
     ]

@@ -39,10 +39,10 @@
 )
 
 #proj-item(
-  title: "ACM Chapter Website: Deployment & Operations",
-  skills: ("GitHub Actions", "Bash", "Linux", "PostgreSQL", "Next.js"),
+  title: "Modern Web App on Shared cPanel Hosting",
+  skills: ("Linux", "Bash", "GitHub Actions", "PostgreSQL", "Next.js"),
   date: "Dec 2026",
-  bullets: ("Built a GitHub Actions pipeline that tests each commit, deploys it to staging, and requires approval for production.", "Wrote release scripts that back up the database, switch versions, check health, and roll back automatically if a release fails.", "Restricted the deploy SSH key to uploading a release, activating it and reading its status, so it cannot open a shell.", "Automated nightly backups and five-minute health checks with email alerts, tested a database restore, and wrote the handover guide."),
+  bullets: ("Ran a Next.js, Payload CMS and PostgreSQL site on ACM's shared cPanel hosting, without Docker, root access or a managed platform.", "Built staging, approved production deploys, pre-release backups and automatic rollback using Bash, SSH and GitHub Actions.", "Fixed a health check that the old version could answer after a release, by checking which release each running process belonged to.", "Limited the deploy SSH key to release commands, tested a database restore, and wrote the handover guide for future officers."),
 )
 
 #proj-item(

@@ -1,48 +1,45 @@
 ---
-title: "ACM Chapter Website: Deployment & Operations"
-description: "The release pipeline, server security, backups and monitoring behind my college ACM chapter's official website."
+title: "Modern Web App on Shared cPanel Hosting"
+description: "Running my ACM chapter's Next.js and PostgreSQL site on traditional shared hosting, with the release safety of a modern platform built by hand."
 repoURL: "https://github.com/mjcet-acm/acm-website"
 demoURL: "https://mjcet.acm.org/"
 date: "Dec 2026"
-skills: ["GitHub Actions", "Bash", "Linux", "PostgreSQL", "Next.js"]
+skills: ["Linux", "Bash", "GitHub Actions", "PostgreSQL", "Next.js"]
 bullets:
-  - "Built a GitHub Actions pipeline that tests each commit, deploys it to staging, and requires approval for production."
-  - "Wrote release scripts that back up the database, switch versions, check health, and roll back automatically if a release fails."
-  - "Restricted the deploy SSH key to uploading a release, activating it and reading its status, so it cannot open a shell."
-  - "Automated nightly backups and five-minute health checks with email alerts, tested a database restore, and wrote the handover guide."
+  - "Ran a Next.js, Payload CMS and PostgreSQL site on ACM's shared cPanel hosting, without Docker, root access or a managed platform."
+  - "Built staging, approved production deploys, pre-release backups and automatic rollback using Bash, SSH and GitHub Actions."
+  - "Fixed a health check that the old version could answer after a release, by checking which release each running process belonged to."
+  - "Limited the deploy SSH key to release commands, tested a database restore, and wrote the handover guide for future officers."
 profiles: ["elm", "infrastructure", "backend"]
 importance: 2
 draft: false
 ---
-### Overview
+### The Unusual Part
 
-I am Vice-Tech Captain of the ACM Student Chapter at Muffakham Jah College of Engineering & Technology. This project is about what runs behind the chapter's website: how changes reach it, how it recovers from a bad release, and how the next team can take it over.
+A site like this would usually go on a platform like Vercel, or in Docker containers on a cloud server. This one runs on **shared cPanel hosting**, the kind better known for WordPress and PHP sites.
 
-The site uses Next.js, Payload CMS and PostgreSQL on the chapter's shared web hosting. Builds need more memory than is practical there, so they run in GitHub Actions and the server only receives finished releases.
+That is the hosting ACM provides to its student chapters, and it comes with the official mjcet.acm.org address. An earlier plan used cloud servers and a tunnel. I moved to the hosting the chapter already had, then built the missing pieces myself. I did this as the chapter's Vice-Tech Captain.
 
-### How a Release Works
+### Mainstream vs. This Setup
 
-1. **Test:** GitHub Actions runs linting, a security audit, and integration, browser and deploy script tests on the exact commit being released.
-2. **Stage:** changes merged to the main branch deploy to a staging site. Production is started by hand and needs approval.
-3. **Back up:** the server backs up the database and checks that the backup is readable. If this fails, the deploy stops.
-4. **Switch:** each release has its own folder, so going live means pointing one link at the new folder.
-5. **Check:** the server waits for the new version to answer with a working database connection. If it doesn't, the previous version is restored.
+| Need | Usual approach | What I built |
+| --- | --- | --- |
+| Run the app | Container or managed platform | A small launcher started by the host's LiteSpeed web server |
+| Build | On the platform | In GitHub Actions, because a build needs about 3 GB of memory |
+| Release | Platform deploy button | Dated folders and one link that points to the live version |
+| Undo | Platform rollback | A script that returns to the previous folder if the health check fails |
+| Deploy access | Platform token | An SSH key that can only upload, activate and check a release |
+| Backups | Managed database backups | Nightly and pre-release PostgreSQL dumps, kept for 14 days |
+| Monitoring | Hosted service | A scheduled check every five minutes, with email alerts |
 
-I tested the automatic rollback on staging with a deliberately broken release.
+### What Broke Along the Way
 
-### A Bug Worth Finding
+**The app would not start.** It ran from the command line but crashed under the host's web server, which could not load packages from pnpm's default folder layout. Replacing the links with real files did not help. Switching to a flat package layout did.
 
-After a switch, the web server could keep the old process running for a while. The health check could then be answered by the **old** version, letting a broken release pass. In one staging test, the old version was still running 39 seconds after the switch was reported healthy.
+**The health check could be fooled.** After a release, the web server could keep the old process running for a while, so the **old** version could answer the check for the new one. In one staging test it was still running 39 seconds after the switch was reported healthy. The script now checks which release folder every running app process belongs to before it trusts an answer.
 
-The check now looks at which release folder every running app process belongs to, and only accepts an answer when all of them are on the new release.
+### The Trade-off
 
-### Security and Recovery
+This approach fits what the chapter already has, and officers can run the site from its admin panel without touching the server. The cost is that the scripts are ours to maintain, the host controls the PostgreSQL version, and there is one server rather than several.
 
-* **Limited deploy key:** the key GitHub uses can upload a release, activate it and read its status. Any other command is refused and logged.
-* **Access roles:** owners manage people, editors publish and viewers can only look, so officers never need server access.
-* **Backups:** the database and uploaded files are backed up every night and kept for 14 days. I tested a restore by loading a production backup into a separate schema and comparing it with the live database.
-* **Monitoring:** a health check runs every five minutes and emails an alert after two failures in a row.
-
-### Handover
-
-Chapter officers change every year, so I wrote a guide covering everyday tasks, deploys, rollbacks, restores and passing the site to a new maintainer.
+That is why the project includes deploy script tests, a tested database restore and a handover guide for the next team.
