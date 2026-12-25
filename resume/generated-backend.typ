@@ -39,6 +39,13 @@
 )
 
 #proj-item(
+  title: "MJCET ACM Chapter Website",
+  skills: ("Next.js", "Payload CMS", "PostgreSQL", "GitHub Actions", "Linux"),
+  date: "Dec 2026",
+  bullets: ("Built and deployed the chapter's official website as Vice-Tech Captain, using Next.js, Payload CMS and PostgreSQL.", "Set up GitHub Actions to deploy only commits that pass CI, with approval for production and automatic rollback on failed health checks.", "Added owner, editor and viewer roles so chapter officers can manage events, pages and people without server access.", "Automated nightly database and media backups, tested a database restore, and wrote the handover guide for future officers."),
+)
+
+#proj-item(
   title: "Smart Agri Four-Legged Bot (SAFL-B)",
   skills: ("C", "Python", "TensorRT", "NVIDIA Jetson Nano", "Arduino Due", "SolidWorks", "FEA", "UART/Serial"),
   date: "May 2026",
