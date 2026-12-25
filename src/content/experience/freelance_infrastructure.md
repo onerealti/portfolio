@@ -1,6 +1,6 @@
 ---
 company: "Freelance Consulting"
-role: "Backend Infrastructure Engineer"
+role: "Infrastructure Engineer"
 location: "Hyderabad, TG"
 dateStart: "Sept 2024"
 dateEnd: "Present"

@@ -1,6 +1,6 @@
 ---
 company: "Verity (Decentralized Verification Platform)"
-role: "Builder & Systems Architect"
+role: "Software Engineer"
 location: "Hyderabad, TG"
 dateStart: "July 2025"
 dateEnd: "Present"

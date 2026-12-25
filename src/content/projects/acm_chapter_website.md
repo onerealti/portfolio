@@ -16,7 +16,7 @@ draft: false
 ---
 ### Overview
 
-ACM gives its student chapters basic shared cPanel hosting, the kind better known for WordPress. As Vice-Tech Captain, I used it to run a Next.js, Payload CMS and PostgreSQL site with the CI/CD, rollback and monitoring you would expect from a managed cloud platform.
+ACM gives its student chapters basic shared cPanel hosting, the kind better known for WordPress. As the chapter's deputy technical lead (Vice-Tech Captain), I used it to run a Next.js, Payload CMS and PostgreSQL site with the CI/CD, rollback and monitoring you would expect from a managed cloud platform.
 
 ### CI/CD Pipeline
 

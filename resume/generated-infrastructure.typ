@@ -62,7 +62,7 @@
 = EXPERIENCE
 #exp-item(
   company: "Freelance Consulting",
-  role: "Backend Infrastructure Engineer",
+  role: "Infrastructure Engineer",
   location: "Hyderabad, TG",
   date: "Sept 2024 -- Present",
   bullets: ("Migrated client applications to containerized Linux deployment environments with automated CI/CD workflows.", "Designed backend APIs and optimized PostgreSQL schemas for improved concurrency and deployment reliability."),
@@ -86,7 +86,7 @@
 
 #exp-item(
   company: "Verity (Decentralized Verification Platform)",
-  role: "Builder & Systems Architect",
+  role: "Software Engineer",
   location: "Hyderabad, TG",
   date: "July 2025 -- Present",
   bullets: ("Designing and implementing a system to verify digital media provenance using blockchain and decentralized storage.", "Integrating AI modules for manipulation detection and automated claim extraction.", "Developing media provenance infrastructure using distributed storage systems including IPFS and Arweave.", "Building concurrent ingestion pipelines and immutable audit logging mechanisms for ML-based verification workflows."),

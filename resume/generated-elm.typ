@@ -55,7 +55,7 @@
 = EXPERIENCE
 #exp-item(
   company: "Freelance Consulting",
-  role: "Backend Infrastructure Engineer",
+  role: "Infrastructure Engineer",
   location: "Hyderabad, TG",
   date: "Sept 2024 -- Present",
   bullets: ("Migrated client applications to containerized Linux deployment environments with automated CI/CD workflows.", "Designed backend APIs and optimized PostgreSQL schemas for improved concurrency and deployment reliability."),
