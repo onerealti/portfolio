@@ -1,6 +1,6 @@
 ---
-company: "Verity (Decentralized Verification Platform)"
-role: "Software Engineer"
+company: "Verigense Dynamics"
+role: "Founder"
 location: "Hyderabad, TG"
 dateStart: "July 2025"
 dateEnd: "Present"
