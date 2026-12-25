@@ -3,13 +3,13 @@
 
 #show: resume.with(
   name: "Murtaza Ahmed",
-  title: "Cloud Infrastructure, Identity & Systems Integration (Backend focus)",
+  title: "Infrastructure Engineer (Backend focus)",
   email: "murtazaofficial@protonmail.com",
   phone: "+91 9390341984",
   website: "https://murtaza.rocks",
   github: "https://github.com/onerealti",
   linkedin: "https://www.linkedin.com/in/murahmed",
-  summary: "I take complex enterprise systems from design to working deployment: cloud networks, single sign-on, databases, backups, and the documentation to run them. Most recently I deployed IBM's requirements management platform for an engineering consultancy. I'm also studying mechanical engineering and build robots.",
+  summary: "I design, deploy and operate cloud and Linux infrastructure: networking, identity and access management (IAM), CI/CD, databases, and backup and recovery. Recent work includes an IBM ELM (DOORS Next) deployment on Huawei Cloud and a CI/CD pipeline for my ACM chapter's website.",
 )
 
 = EDUCATION
@@ -32,17 +32,17 @@
 
 = PROJECTS
 #proj-item(
-  title: "Enterprise Requirements Platform on Huawei Cloud",
+  title: "IBM ELM (DOORS Next) Deployment on Huawei Cloud",
   skills: ("Huawei Cloud", "IBM Db2", "WebSphere Liberty", "Entra ID", "OpenLDAP"),
   date: "Dec 2026",
-  bullets: ("Deployed IBM ELM 7.3 across three RHEL servers, with separate application and Db2 database subnets and no public IPs on the servers.", "Integrated Microsoft Entra ID single sign-on (OIDC) with a private OpenLDAP directory for users and roles.", "Routed outbound application traffic through a central cloud firewall and NAT gateway, and kept the database subnet off the internet.", "Automated encrypted Db2 backups to object storage, with logs shipped every 15 minutes, and verified them with a test restore and roll-forward.", "Wrote the high-level design, low-level design and as-built documentation."),
+  bullets: ("Deployed IBM ELM 7.3 on RHEL in a three-tier VPC, with a load balancer, private application and database subnets, and no public IPs on servers.", "Implemented single sign-on (SSO) with Microsoft Entra ID over OpenID Connect (OIDC), backed by an OpenLDAP directory for users and roles.", "Centralised application egress through a cloud firewall and NAT gateway, and isolated the database subnet from the internet.", "Automated encrypted Db2 backups with 15-minute log archiving, and validated recovery with a test restore and roll-forward.", "Authored the high-level design (HLD), low-level design (LLD) and as-built documentation."),
 )
 
 #proj-item(
-  title: "Modern Web App on Shared cPanel Hosting",
-  skills: ("Linux", "Bash", "GitHub Actions", "PostgreSQL", "Access Control"),
+  title: "CI/CD on Shared Hosting: ACM Chapter Website",
+  skills: ("GitHub Actions", "Bash", "Linux", "PostgreSQL", "Next.js"),
   date: "Dec 2026",
-  bullets: ("Infrastructure: ran a Next.js and PostgreSQL site on shared cPanel hosting, with staging and production but no Docker or root access.", "Identity and access: added owner, editor and viewer roles with sign-in lockout, and limited the deploy SSH key to release commands.", "Integration: connected GitHub Actions, the host's LiteSpeed web server, PostgreSQL and email into one tested release process.", "Reliability: automated backups, health checks and rollback, tested a database restore, and wrote the handover guide."),
+  bullets: ("Built a CI/CD pipeline in GitHub Actions with automated tests, a staging environment and approval-gated production deployments.", "Automated rollback, health checks and pre-deployment backups in Bash, on shared cPanel hosting without Docker or root access.", "Implemented role-based access control (RBAC) and a least-privilege SSH deploy key restricted to release commands.", "Set up uptime monitoring and nightly PostgreSQL backups, tested a restore, and wrote the operations runbook."),
 )
 
 #proj-item(
@@ -53,7 +53,7 @@
 )
 
 #proj-item(
-  title: "Deterministic Workspace Provisioning",
+  title: "Automated Linux Workstation Provisioning",
   skills: ("Bash", "Linux", "Arch Linux", "Podman", "Docker", "Git"),
   date: "June 2025",
   bullets: ("Built automated provisioning scripts for lightweight developer workstation deployment using Arch Linux and custom dotfiles.", "Configured layered build pipelines to build reproducible container environments, separating high-current ML layers from system packages.", "Automated dependency setups, window manager configurations (i3wm), and performance optimizations for Intel/NVIDIA drivers."),
@@ -100,18 +100,30 @@
   bullets: ("Contributed technical research regarding AI/ML workloads and inference performance metrics.", "Investigated distributed scheduling strategies and model routing logic for scale-out neural architectures."),
 )
 
-= TOOLS & METHODS
+= TECHNICAL SKILLS
 #skill-category(
-  category: "Enterprise Infrastructure",
-  items: ("IBM ELM / DOORS Next", "IBM Db2", "WebSphere Liberty", "Huawei Cloud", "Entra ID (OIDC)", "OpenLDAP", "RHEL"),
+  category: "Cloud & IAM",
+  items: ("Huawei Cloud", "Entra ID (OIDC)", "OpenLDAP"),
+)
+#skill-category(
+  category: "DevOps",
+  items: ("GitHub Actions (CI/CD)", "Docker", "Kubernetes", "Git", "Podman"),
+)
+#skill-category(
+  category: "Operating Systems",
+  items: ("RHEL", "Linux", "Arch Linux"),
+)
+#skill-category(
+  category: "Databases",
+  items: ("IBM Db2", "PostgreSQL"),
+)
+#skill-category(
+  category: "Enterprise Applications",
+  items: ("IBM ELM / DOORS Next", "WebSphere Liberty"),
 )
 #skill-category(
   category: "Languages",
-  items: ("C", "Python", "Bash", "PostgreSQL", "Git"),
-)
-#skill-category(
-  category: "Systems",
-  items: ("Linux", "Arch Linux", "Docker", "Kubernetes", "Podman"),
+  items: ("C", "Python", "Bash"),
 )
 #skill-category(
   category: "Hardware & Interfaces",

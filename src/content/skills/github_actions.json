@@ -1,0 +1,10 @@
+{
+  "name": "GitHub Actions (CI/CD)",
+  "category": "DevOps",
+  "profiles": [
+    "elm",
+    "infrastructure",
+    "backend"
+  ],
+  "importance": 0.3
+}

@@ -110,7 +110,7 @@ function generateTypstMarkup(variant: string): string {
 
 #show: resume.with(
   name: "${profile.name}",
-  title: "${profile.title}${variant === defaultVariant ? "" : ` (${variant.charAt(0).toUpperCase() + variant.slice(1)} focus)`}",
+  title: "${profile.title}${variant === "backend" ? " (Backend focus)" : ""}",
   email: "${profile.email}",
   phone: "${profile.phone}",
   website: "${profile.website}",
@@ -175,8 +175,8 @@ function generateTypstMarkup(variant: string): string {
 \n`;
   });
 
-  markup += `= TOOLS & METHODS\n`;
-  const categoryOrder = ["Enterprise Infrastructure", "Languages", "Systems", "ML/Edge Computing", "Hardware & Interfaces"];
+  markup += `= TECHNICAL SKILLS\n`;
+  const categoryOrder = ["Cloud & IAM", "DevOps", "Operating Systems", "Databases", "Enterprise Applications", "Languages", "ML/Edge Computing", "Hardware & Interfaces"];
   const sortedCategories = Object.keys(skillsByCategory).sort((a, b) => {
     return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
   });

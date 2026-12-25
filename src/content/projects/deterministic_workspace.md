@@ -1,5 +1,5 @@
 ---
-title: "Deterministic Workspace Provisioning"
+title: "Automated Linux Workstation Provisioning"
 description: "Infrastructure-as-code configuration pipelines for lightweight, reproducible Arch Linux desktop workstations using shell automation and Podman containers."
 date: "June 2025"
 skills: ["Bash", "Linux", "Arch Linux", "Podman", "Docker", "Git"]

@@ -1,10 +1,10 @@
 {
   "name": "WebSphere Liberty",
-  "category": "Enterprise Infrastructure",
+  "category": "Enterprise Applications",
   "profiles": [
     "elm",
     "infrastructure",
     "backend"
   ],
-  "importance": 0.2
+  "importance": 0.7
 }

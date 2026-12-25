@@ -9,7 +9,7 @@ import { ABOUT, SITE } from "@consts";
 const profiles = await getCollection("profile");
 const profile = profiles[0]?.data || {
   name: SITE.NAME,
-  title: "Cloud Infrastructure",
+  title: "Infrastructure Engineer",
   summary: "Welcome to my portfolio.",
   certifications: [],
 };
@@ -40,20 +40,17 @@ skillsList.forEach(skill => {
           About Me
         </h3>
         <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          I am {profile.name}. I take complex enterprise systems from design to working deployment, and I like the part where separate pieces have to work together: networks, sign-in, databases, backups and vendor software.
+          I am {profile.name}, an infrastructure engineer. I design, deploy and operate cloud and Linux infrastructure, including networking, identity and access management (IAM), CI/CD, databases, and backup and recovery.
         </p>
         <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          A good example is my <Link href="/projects/enterprise_requirements_platform">recent deployment of IBM ELM 7.3</Link>. I designed the network so no server has its own public IP address, connected Microsoft Entra ID single sign-on to a private user directory, tested a restore from its database backups, and wrote the design and as-built documents.
-        </p>
-        <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          I am also studying mechanical engineering at Muffakham Jah College of Engineering & Technology (Osmania University), where I work on an agricultural robot and edge AI research.
+          I recently <Link href="/projects/enterprise_requirements_platform">deployed IBM ELM 7.3 on Huawei Cloud</Link>, with private subnets, single sign-on (SSO) through Microsoft Entra ID, and tested database backups. I also built <Link href="/projects/acm_chapter_website">CI/CD with automated rollback on shared hosting</Link> for my ACM student chapter.
         </p>
       </section>
 
       <!-- Skills Section -->
       <section class="animate space-y-6">
         <h4 class="font-semibold text-black dark:text-white text-xl">
-          Technical Competencies
+          Technical Skills
         </h4>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {Object.entries(skillsByCategory).map(([category, skills]) => (

@@ -1,45 +1,42 @@
 ---
-title: "Modern Web App on Shared cPanel Hosting"
-description: "Infrastructure, access control and integration work behind my ACM chapter's website, on traditional shared hosting."
+title: "CI/CD on Shared Hosting: ACM Chapter Website"
+description: "CI/CD, automated rollback, RBAC and monitoring for a Next.js and PostgreSQL site, built on the basic shared hosting my ACM chapter already had."
 repoURL: "https://github.com/mjcet-acm/acm-website"
 demoURL: "https://mjcet.acm.org/"
 date: "Dec 2026"
-skills: ["Linux", "Bash", "GitHub Actions", "PostgreSQL", "Access Control"]
+skills: ["GitHub Actions", "Bash", "Linux", "PostgreSQL", "Next.js"]
 bullets:
-  - "Infrastructure: ran a Next.js and PostgreSQL site on shared cPanel hosting, with staging and production but no Docker or root access."
-  - "Identity and access: added owner, editor and viewer roles with sign-in lockout, and limited the deploy SSH key to release commands."
-  - "Integration: connected GitHub Actions, the host's LiteSpeed web server, PostgreSQL and email into one tested release process."
-  - "Reliability: automated backups, health checks and rollback, tested a database restore, and wrote the handover guide."
+  - "Built a CI/CD pipeline in GitHub Actions with automated tests, a staging environment and approval-gated production deployments."
+  - "Automated rollback, health checks and pre-deployment backups in Bash, on shared cPanel hosting without Docker or root access."
+  - "Implemented role-based access control (RBAC) and a least-privilege SSH deploy key restricted to release commands."
+  - "Set up uptime monitoring and nightly PostgreSQL backups, tested a restore, and wrote the operations runbook."
 profiles: ["elm", "infrastructure", "backend"]
 importance: 2
 draft: false
 ---
 ### Overview
 
-A site like this would usually go on a platform like Vercel, or in Docker containers on a cloud server. This one runs on the **shared cPanel hosting** ACM provides to its student chapters, the kind better known for WordPress. As the chapter's Vice-Tech Captain, I built the parts a modern platform would normally provide.
+ACM gives its student chapters basic shared cPanel hosting, the kind better known for WordPress. As Vice-Tech Captain, I used it to run a Next.js, Payload CMS and PostgreSQL site with the CI/CD, rollback and monitoring you would expect from a managed cloud platform.
 
-### Infrastructure
+### CI/CD Pipeline
 
-* **Two environments:** staging and production each have their own app folder and database.
-* **Builds off the server:** a build needs about 3 GB of memory, so GitHub Actions does it and the server only receives finished releases.
-* **Quick switching:** each release has its own dated folder, and one link points to the live version.
+* **Continuous integration:** GitHub Actions runs linting, a dependency audit, and integration and end-to-end tests on every commit it deploys.
+* **Environments:** merges deploy to staging automatically. Production deployments need manual approval.
+* **Off-server builds:** a build needs about 3 GB of memory, so it runs in GitHub Actions and the server only receives the finished release.
+* **Automated rollback:** if a release fails its health check, the server switches back to the previous one.
 
-### Identity and Access
+### Identity and Access Management
 
-* **Roles:** owners manage people and settings, editors publish, and viewers can only look. Officers never need server access.
-* **Sign-in protection:** accounts lock after five failed attempts, sessions expire after eight hours, and owners can deactivate people who leave.
-* **Limited deploy key:** the key GitHub uses can only upload, activate and check a release. Anything else is refused and logged.
+* **RBAC:** owner, editor and viewer roles, with account lockout and session expiry.
+* **Least privilege:** the CI/CD deploy key can only upload, activate and check a release. Any other command is refused and logged.
 
-### Systems Integration
+### Troubleshooting
 
-The release process connects GitHub Actions, SSH, the host's LiteSpeed web server, Node.js, PostgreSQL and email. Two problems only appeared where those pieces met:
+* **Module resolution failure:** the app ran from the command line but crashed under the host's LiteSpeed web server, which could not resolve pnpm's default package layout. Switching to a hoisted layout fixed it.
+* **False-positive health checks:** after a deployment, the old process could keep running and answer the check meant for the new release. The script now verifies which release every running process belongs to.
 
-* **The app would not start.** It ran from the command line but crashed under the web server, which could not load packages from pnpm's default folder layout. Switching to a flat layout fixed it.
-* **The health check could be fooled.** After a release, the old version could keep running and answer the check meant for the new one. The script now confirms which release every running app process belongs to.
+### Backup, Recovery and Monitoring
 
-### Reliability and Handover
-
-* **Before a release:** the server backs up the database, and stops if the backup fails.
-* **After a release:** a failed health check brings the previous version back.
-* **Every day:** backups run nightly, and a health check runs every five minutes with email alerts.
-* **For the next team:** I tested a database restore and wrote a guide to running, restoring and handing over the site.
+* **Backups:** PostgreSQL and media backups run nightly and before every deployment, with 14-day retention. I validated recovery with a test restore.
+* **Monitoring:** automated health checks run every five minutes, with email alerts.
+* **Runbook:** covers deployments, rollback, restores and handover to the next maintainer.

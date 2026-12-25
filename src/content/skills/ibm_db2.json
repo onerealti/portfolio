@@ -1,10 +1,10 @@
 {
   "name": "IBM Db2",
-  "category": "Enterprise Infrastructure",
+  "category": "Databases",
   "profiles": [
     "elm",
     "infrastructure",
     "backend"
   ],
-  "importance": 0.1
+  "importance": 0.5
 }

@@ -1,6 +1,6 @@
 {
   "name": "PostgreSQL",
-  "category": "Languages",
+  "category": "Databases",
   "level": "Advanced",
   "profiles": [
     "elm",

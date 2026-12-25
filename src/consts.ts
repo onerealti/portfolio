@@ -10,12 +10,12 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Murtaza Ahmed - cloud infrastructure, identity and systems integration. I take enterprise systems from design to working deployment.",
+  DESCRIPTION: "Murtaza Ahmed - Infrastructure Engineer. Cloud and Linux infrastructure, IAM and SSO, CI/CD, databases, backup and recovery.",
 };
 
 export const ABOUT: Metadata = {
   TITLE: "About",
-  DESCRIPTION: "What I do, plus my skills, education and certification.",
+  DESCRIPTION: "Infrastructure engineering experience, technical skills, certifications and education.",
 };
 
 export const WORK: Metadata = {
@@ -35,7 +35,7 @@ export const BLOG: Metadata = {
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "Enterprise cloud deployment, robotics systems integration, and software tools.",
+  DESCRIPTION: "Cloud infrastructure, CI/CD, Linux automation and robotics projects.",
 };
 
 export const OPEN_SOURCE: Metadata = {

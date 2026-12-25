@@ -1,10 +1,10 @@
 {
   "name": "IBM ELM / DOORS Next",
-  "category": "Enterprise Infrastructure",
+  "category": "Enterprise Applications",
   "profiles": [
     "elm",
     "infrastructure",
     "backend"
   ],
-  "importance": 0.0
+  "importance": 0.6
 }

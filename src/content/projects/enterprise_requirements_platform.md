@@ -1,32 +1,39 @@
 ---
-title: "Enterprise Requirements Platform on Huawei Cloud"
-description: "Deployment of IBM Engineering Lifecycle Management 7.3 (DOORS Next) for an engineering consultancy."
+title: "IBM ELM (DOORS Next) Deployment on Huawei Cloud"
+description: "Three-tier cloud deployment of IBM Engineering Lifecycle Management 7.3 for an engineering consultancy, with SSO, network segmentation and tested backups."
 date: "Dec 2026"
 skills: ["Huawei Cloud", "IBM Db2", "WebSphere Liberty", "Entra ID", "OpenLDAP"]
 bullets:
-  - "Deployed IBM ELM 7.3 across three RHEL servers, with separate application and Db2 database subnets and no public IPs on the servers."
-  - "Integrated Microsoft Entra ID single sign-on (OIDC) with a private OpenLDAP directory for users and roles."
-  - "Routed outbound application traffic through a central cloud firewall and NAT gateway, and kept the database subnet off the internet."
-  - "Automated encrypted Db2 backups to object storage, with logs shipped every 15 minutes, and verified them with a test restore and roll-forward."
-  - "Wrote the high-level design, low-level design and as-built documentation."
+  - "Deployed IBM ELM 7.3 on RHEL in a three-tier VPC, with a load balancer, private application and database subnets, and no public IPs on servers."
+  - "Implemented single sign-on (SSO) with Microsoft Entra ID over OpenID Connect (OIDC), backed by an OpenLDAP directory for users and roles."
+  - "Centralised application egress through a cloud firewall and NAT gateway, and isolated the database subnet from the internet."
+  - "Automated encrypted Db2 backups with 15-minute log archiving, and validated recovery with a test restore and roll-forward."
+  - "Authored the high-level design (HLD), low-level design (LLD) and as-built documentation."
 profiles: ["elm", "infrastructure", "backend"]
 importance: 1
 draft: false
 ---
-### Project Overview
+### Overview
 
 A deployment of IBM Engineering Lifecycle Management 7.3 with DOORS Next, a requirements management tool, for an engineering consultancy. The client is not named here.
 
-### Architecture
+### Network Architecture
 
-* **Servers:** three Red Hat Enterprise Linux servers run the applications and the Db2 database. None has its own public IP address, and users connect through a load balancer over HTTPS.
-* **Network:** the applications and database sit in separate subnets. Outbound application traffic passes through a central cloud firewall and NAT gateway, and the database subnet has no internet access.
-* **Sign-in:** Microsoft Entra ID handles single sign-on over OpenID Connect, while a private OpenLDAP directory holds users and roles.
-* **Backups:** encrypted Db2 backups go to object storage, with logs shipped every 15 minutes. A test restore and roll-forward of the requirements database confirmed that its backup was usable.
+* **Three-tier VPC:** a load balancer in the public subnet, with the applications and Db2 database in separate private subnets.
+* **Reduced exposure:** no server has its own public IP address, and users connect over HTTPS.
+* **Controlled egress:** outbound application traffic passes through a central cloud firewall and NAT gateway. The database subnet has no internet access.
+
+### Identity and Access Management
+
+Microsoft Entra ID provides single sign-on over OpenID Connect, while a private OpenLDAP directory holds users and roles.
+
+### Backup and Recovery
+
+Encrypted Db2 backups go to object storage, with transaction logs archived every 15 minutes. A test restore and roll-forward of the requirements database confirmed that its backup was usable.
 
 ### Documentation
 
-The deployment is covered by a high-level design, a low-level design and as-built documentation.
+High-level design (HLD), low-level design (LLD) and as-built documentation.
 
 ### Related Certification
 

@@ -1,10 +1,10 @@
 {
   "name": "RHEL",
-  "category": "Enterprise Infrastructure",
+  "category": "Operating Systems",
   "profiles": [
     "elm",
     "infrastructure",
     "backend"
   ],
-  "importance": 0.6
+  "importance": 0.4
 }

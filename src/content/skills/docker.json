@@ -1,6 +1,6 @@
 {
   "name": "Docker",
-  "category": "Systems",
+  "category": "DevOps",
   "level": "Advanced",
   "profiles": [
     "elm",

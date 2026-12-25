@@ -1,12 +1,12 @@
 {
   "name": "Murtaza Ahmed",
-  "title": "Cloud Infrastructure, Identity & Systems Integration",
+  "title": "Infrastructure Engineer",
   "email": "murtazaofficial@protonmail.com",
   "phone": "+91 9390341984",
   "website": "https://murtaza.rocks",
   "github": "https://github.com/onerealti",
   "linkedin": "https://www.linkedin.com/in/murahmed",
-  "summary": "I take complex enterprise systems from design to working deployment: cloud networks, single sign-on, databases, backups, and the documentation to run them. Most recently I deployed IBM's requirements management platform for an engineering consultancy. I'm also studying mechanical engineering and build robots.",
+  "summary": "I design, deploy and operate cloud and Linux infrastructure: networking, identity and access management (IAM), CI/CD, databases, and backup and recovery. Recent work includes an IBM ELM (DOORS Next) deployment on Huawei Cloud and a CI/CD pipeline for my ACM chapter's website.",
   "certifications": [
     {
       "name": "IBM Engineering Requirements Management - DOORS Next v7.x Specialty",
