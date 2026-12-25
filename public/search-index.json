@@ -73,6 +73,18 @@
     ]
   },
   {
+    "id": "notes",
+    "title": "Engineering Notes",
+    "description": "Lab records, notes and assignments from my mechanical engineering degree, sorted by subject and type.",
+    "category": "project",
+    "url": "/projects/notes",
+    "date": "Dec 2026",
+    "tags": [
+      "Astro",
+      "Markdown"
+    ]
+  },
+  {
     "id": "safl_b",
     "title": "Smart Agri Four-Legged Bot (SAFL-B)",
     "description": "A precision agriculture quadruped wheeled rover featuring real-time TensorRT weed detection, FEA structural validation, and multi-sensor telemetry.",
