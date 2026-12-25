@@ -7,8 +7,8 @@ date: "Dec 2026"
 skills: ["Astro", "Markdown"]
 bullets:
   - "Publishes mechanical engineering lab records as a searchable website."
-profiles: [] # Website only: resumes list projects by profile.
-importance: 5
+resume: false
+importance: 6
 draft: false
 ---
 ### Overview

@@ -8,8 +8,8 @@ skills: ["Astro", "JavaScript", "YAML", "CSS"]
 bullets:
   - "Built a mobile-first static site that shows Semester V exam schedules by branch for MJCET students."
   - "Merges selected backlog subjects from Semesters I to IV into the main timetable and highlights same-day and same-session clashes."
-profiles: [] # Website only: resumes list projects by profile.
-importance: 4
+resume: false
+importance: 5
 draft: false
 ---
 ### Project Overview

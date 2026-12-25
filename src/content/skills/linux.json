@@ -1,11 +1,5 @@
 {
   "name": "Linux",
-  "category": "Systems",
-  "level": "Expert",
-  "profiles": [
-    "elm",
-    "backend",
-    "infrastructure"
-  ],
+  "category": "Operating Systems",
   "importance": 1
 }

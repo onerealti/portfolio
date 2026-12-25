@@ -1,0 +1,10 @@
+---
+type Props = { src: string; mobile?: string; alt?: string; class?: string };
+
+const { src, mobile, alt = "", class: className } = Astro.props;
+---
+
+<picture>
+  {mobile && <source media="(max-width: 720px)" srcset={mobile} />}
+  <img class={className} src={src} alt={alt} width="1200" height="560" />
+</picture>

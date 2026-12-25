@@ -1,11 +1,5 @@
 {
   "name": "C",
   "category": "Languages",
-  "level": "Advanced",
-  "profiles": [
-    "elm",
-    "backend",
-    "infrastructure"
-  ],
   "importance": 1
 }

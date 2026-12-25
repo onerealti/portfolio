@@ -1,10 +1,6 @@
 {
   "name": "Podman",
-  "category": "Systems",
-  "level": "Advanced",
-  "profiles": [
-    "backend",
-    "infrastructure"
-  ],
-  "importance": 5
+  "category": "DevOps",
+  "importance": 5,
+  "resume": false
 }

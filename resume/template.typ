@@ -82,7 +82,7 @@
   date: "",
   bullets: ()
 ) = {
-  block(width: 100%, spacing: 4pt)[
+  block(width: 100%, spacing: 8pt)[
     #strong(company) #box(width: 1fr) #strong(location) \
     #v(1pt)
     #emph(role) #box(width: 1fr) #date
@@ -104,7 +104,7 @@
   gpa: "",
   details: ()
 ) = {
-  block(width: 100%, spacing: 4pt)[
+  block(width: 100%, spacing: 8pt)[
     #strong(institution) #box(width: 1fr) #strong(location) \
     #v(1pt)
     #emph(degree) #box(width: 1fr) #date
@@ -130,7 +130,7 @@
   date: "",
   bullets: ()
 ) = {
-  block(width: 100%, spacing: 4pt)[
+  block(width: 100%, spacing: 8pt)[
     #strong(title) #h(4pt) | #h(4pt) #text(size: 8.5pt, fill: rgb("#475569"), weight: "regular")[#skills.join(" • ")] #box(width: 1fr) #strong(date)
     #v(1pt)
     #list(
@@ -148,7 +148,7 @@
   date: "",
   url: ""
 ) = {
-  block(width: 100%, spacing: 4pt)[
+  block(width: 100%, spacing: 8pt)[
     #link(url)[#strong(name)] #h(4pt) | #h(4pt) #text(size: 8.5pt, fill: rgb("#475569"))[#issuer] #box(width: 1fr) #strong(date)
   ]
 }

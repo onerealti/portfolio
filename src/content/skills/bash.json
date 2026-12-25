@@ -1,11 +1,5 @@
 {
   "name": "Bash",
   "category": "Languages",
-  "level": "Advanced",
-  "profiles": [
-    "elm",
-    "backend",
-    "infrastructure"
-  ],
   "importance": 3
 }

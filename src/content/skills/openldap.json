@@ -1,10 +1,5 @@
 {
   "name": "OpenLDAP",
-  "category": "Enterprise Infrastructure",
-  "profiles": [
-    "elm",
-    "infrastructure",
-    "backend"
-  ],
-  "importance": 0.5
+  "category": "Cloud & IAM",
+  "importance": 0.2
 }

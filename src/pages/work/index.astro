@@ -1,64 +1,22 @@
 ---
-import { getCollection, render } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
-import { WORK } from "@consts";
+import { getExperience } from "@lib/content";
 
-const collection = (await getCollection("experience"))
-  .sort((a, b) => (a.data.importance ?? 10) - (b.data.importance ?? 10));
-
-const work = await Promise.all(
-  collection.map(async (item) => {
-    const { Content } = await render(item);
-    return { ...item, Content };
-  })
-);
-
-const base = import.meta.env.BASE_URL === "/" ? "" : import.meta.env.BASE_URL;
+const experience = await getExperience();
 ---
 
-<PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
-  <Container>
-    <div class="space-y-10">
-      <div class="flex justify-between items-center flex-wrap gap-4 animate">
-        <div class="font-semibold text-black dark:text-white">
-          Work Experience
+<PageLayout title="Work" eyebrow="Experience" description="Infrastructure consulting, engineering research and my startup.">
+  <div class="links" slot="links"><a class="button" href="/resume.pdf">View resume (PDF)</a></div>
+  <div>
+    {experience.map(({ data }) => (
+      <article class="entry">
+        <div class="row">
+          <h2>{data.role}</h2>
+          <span class="italic">{data.dateStart} – {data.dateEnd}</span>
         </div>
-        <div class="flex flex-col items-end gap-1">
-          <a href={`${base}/resume.pdf`} class="inline-flex items-center text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline" download>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Download PDF Resume
-          </a>
-          <div class="text-[10px] text-neutral-500 dark:text-neutral-400">
-            Variants:
-            <a href={`${base}/resume-backend.pdf`} class="hover:underline text-blue-600 dark:text-blue-400" download>Backend</a> &bull;
-            <a href={`${base}/resume-infrastructure.pdf`} class="hover:underline text-blue-600 dark:text-blue-400" download>Infra</a>
-          </div>
-        </div>
-      </div>
-      
-      <ul class="flex flex-col space-y-4">
-        { 
-          work.map(entry => (
-            <li class="animate">
-              <div class="text-sm opacity-75">
-                {entry.data.dateStart} - {entry.data.dateEnd}
-              </div>
-              <div class="font-semibold text-black dark:text-white">
-                {entry.data.company}
-              </div>
-              <div class="text-sm opacity-75">
-                {entry.data.role}
-              </div>
-              <article class="prose dark:prose-invert">
-                <entry.Content />
-              </article>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </Container>
+        <p>{data.company}, {data.location}</p>
+        <ul>{data.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+      </article>
+    ))}
+  </div>
 </PageLayout>

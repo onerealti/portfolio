@@ -1,34 +1,36 @@
 ---
-title: "Smart Agri Four-Legged Bot (SAFL-B)"
-description: "A precision agriculture quadruped wheeled rover featuring real-time TensorRT weed detection, FEA structural validation, and multi-sensor telemetry."
+title: "Smart Agri Four-Legged Bot"
+description: "An award-winning farm robot with on-device weed detection, simulated chassis loads and soil sensing."
 repoURL: "https://github.com/onerealti/astro-safl"
 demoURL: "https://safl.murtaza.rocks/"
+bigTitle: "Robot"
+cover: "/covers/safl.jpg"
+coverMobile: "/covers/safl-mobile.jpg"
+coverAlt: "The four-legged wheeled farm robot with its electronics exposed."
 date: "May 2026"
-skills: ["C", "Python", "TensorRT", "NVIDIA Jetson Nano", "Arduino Due", "SolidWorks", "FEA", "UART/Serial"]
+skills: ["Jetson Nano", "TensorRT", "Python", "C"]
 bullets:
-  - "Awarded 1st Place at the city-wide MAKEFORHYDERABAD Makeathon (organized by Titan & SIT Hyderabad) for autonomous robotics integration."
-  - "Designed a hybrid 3mm steel chassis and custom 3D-printed modular articulated planar legs featuring passive compliance and internal wire routing channels."
-  - "Validated structural load paths using Finite Element Analysis (FEA) under static vertical loads, bumps, and probe insertions with a minimum safety factor of 2.04."
-  - "Integrated a local CNN weed classification model on NVIDIA Jetson Nano, achieving real-time inference (9.2 FPS) using TensorRT FP16 acceleration."
-  - "Designed low-level kinematic control systems using an Arduino Due to orchestrate H-Bridge DC motor actuators and high-current ESCs."
-profiles: ["elm", "infrastructure", "backend"]
-importance: 2
+  - "Led electronics, control software and edge ML in a five-person team that won 1st place at the MAKEFORHYDERABAD Makeathon."
+  - "Deployed CNN weed classification on an NVIDIA Jetson Nano with TensorRT (FP16), alongside Arduino Due motor control and soil sensing."
+importance: 3
 draft: false
 ---
 ### Project Summary
 
 The **Smart Agri Four-Legged Bot (SAFL-B)** is a semi-autonomous agricultural robot designed to support precision farming through automated weed detection and in-situ soil condition monitoring. The project was researched and built at the Department of Mechanical Engineering, MJCET, as part of an institution-funded R&D program.
 
+It was built by a team of five. I led the electrical design, control software and edge ML integration, while teammates led the CAD, fabrication and wiring. The robot won **1st place** at the MAKEFORHYDERABAD Makeathon in May 2026.
+
 ### Key Engineering Pillars
 
 1. **Mechanical Design & FEA Simulation**
-   * Handled structural modeling of a 3mm mild steel chassis reinforced with stiffener plates.
-   * Conducted Finite Element Analysis (FEA) under various static and dynamic load cases (3G impact bump test, soil probe insertions) ensuring a minimum factor of safety of **2.04** before physical fabrication.
+   * The team modelled a 3mm mild steel chassis reinforced with stiffener plates.
+   * Conducted Finite Element Analysis (FEA) under vertical load, bump and soil probe insertion cases ensuring a minimum factor of safety of **2.04** before physical fabrication.
    * Integrated passive compliance using torsional spring joints in knee mechanisms to maintain camera stabilization.
 
 2. **Edge Machine Learning Pipeline**
    * Deployed a lightweight Convolutional Neural Network (CNN) locally on an **NVIDIA Jetson Nano** 4GB Developer Kit.
-   * Optimized the model inference using **NVIDIA TensorRT (FP16)** to increase classification performance to **9.2 FPS** under constrained memory buffers, processing 640x480 video frames under 70ms.
+   * Optimized the model inference using **NVIDIA TensorRT (FP16)** to run weed classification on the robot itself, within the board's limited memory.
 
 3. **Multi-Parameter Sensor Calibrations**
    * Calibrated an **Amici Sense** multi-parameter soil probe (monitoring pH, soil moisture, temperature, and fertility) over a UART bus.

@@ -1,19 +1,18 @@
 ---
-title: "Deterministic Workspace Provisioning"
-description: "Infrastructure-as-code configuration pipelines for lightweight, reproducible Arch Linux desktop workstations using shell automation and Podman containers."
+title: "Automated Linux Workstation Provisioning"
+description: "Bash scripts that set up a repeatable Arch Linux developer workstation, with ML tools kept in containers."
 date: "June 2025"
 skills: ["Bash", "Linux", "Arch Linux", "Podman", "Docker", "Git"]
 bullets:
-  - "Built automated provisioning scripts for lightweight developer workstation deployment using Arch Linux and custom dotfiles."
-  - "Configured layered build pipelines to build reproducible container environments, separating high-current ML layers from system packages."
-  - "Automated dependency setups, window manager configurations (i3wm), and performance optimizations for Intel/NVIDIA drivers."
-profiles: ["infrastructure", "backend"]
-importance: 3
+  - "Wrote Bash scripts that set up an Arch Linux developer workstation, including packages, dotfiles, i3 and graphics drivers."
+  - "Kept ML runtimes in Docker and Podman containers, separate from system packages."
+resume: false
+importance: 4
 draft: false
 ---
 ### Project Overview
 
-This project is an Infrastructure-as-code (IaC) script database to deploy, configuration-lock, and bootstrap custom developer workspaces on lightweight Arch Linux installations.
+A set of Bash scripts that turn a fresh Arch Linux install into a ready-to-use developer workstation.
 
 ### Architecture
 

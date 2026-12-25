@@ -1,10 +1,6 @@
 {
   "name": "Arch Linux",
-  "category": "Systems",
-  "level": "Expert",
-  "profiles": [
-    "backend",
-    "infrastructure"
-  ],
-  "importance": 2
+  "category": "Operating Systems",
+  "importance": 2,
+  "resume": false
 }

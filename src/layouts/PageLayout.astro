@@ -1,27 +1,41 @@
 ---
-import Head from "@components/Head.astro";
-import Header from "@components/Header.astro";
+import BaseLayout from "./BaseLayout.astro";
+import Cover from "@components/Cover.astro";
 import Footer from "@components/Footer.astro";
-import { SITE } from "@consts";
+import { NAV, SITE_NAME } from "@consts";
 
 type Props = {
   title: string;
   description: string;
+  eyebrow?: string;
+  cover?: string;
+  coverMobile?: string;
+  coverAlt?: string;
 };
 
-const { title, description } = Astro.props;
+const { title, description, eyebrow, cover, coverMobile, coverAlt } = Astro.props;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <Head title={`${title} | ${SITE.NAME}`} description={description} />
-  </head>
-  <body>
-    <Header />
+<BaseLayout title={`${title} | ${SITE_NAME}`} description={description}>
+  <div class="page">
+    <header class="page-nav">
+      <a class="brand" href="/">Murtaza <em>Ahmed</em></a>
+      <nav aria-label="Primary">
+        {NAV.map(({ label, href }) => (
+          <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? "page" : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
     <main>
+      {cover && <Cover class="page-hero" src={cover} mobile={coverMobile} alt={coverAlt} />}
+      <div class="page-head">
+        {eyebrow && <p class="italic">{eyebrow}</p>}
+        <h1 class:list={{ long: title.length > 20 }}>{title}</h1>
+        <p class="deck">{description}</p>
+        <slot name="links" />
+      </div>
       <slot />
     </main>
     <Footer />
-  </body>
-</html>
+  </div>
+</BaseLayout>

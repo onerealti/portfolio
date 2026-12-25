@@ -1,67 +1,26 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
-import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
-import BackToPrev from "@components/BackToPrev.astro";
-import Link from "@components/Link.astro";
+import { getProjects } from "@lib/content";
 
 export async function getStaticPaths() {
-  const projects = (await getCollection("projects"))
-    .filter(post => !post.data.draft)
-    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: project,
-  }));
+  return (await getProjects()).map(project => ({ params: { slug: project.id }, props: { project } }));
 }
-type Props = CollectionEntry<"projects">;
 
-const project = Astro.props;
+const { project } = Astro.props;
+const { data } = project;
 const { Content } = await render(project);
 ---
 
-<PageLayout title={project.data.title} description={project.data.description}>
-  <Container>
-    <div class="animate">
-      <BackToPrev href="/projects">
-        Back to projects
-      </BackToPrev>
-    </div>
-    <div class="space-y-1 my-10">
-      <div class="animate flex items-center gap-1.5">
-        <div class="font-base text-sm">
-          <FormattedDate date={new Date(project.data.date)} />
-        </div>
-        &bull;
-        <div class="font-base text-sm">
-          {readingTime(project.body || "")}
-        </div>
+<PageLayout title={data.title} eyebrow={`Project, ${data.date}`} description={data.description} cover={data.cover} coverMobile={data.coverMobile} coverAlt={data.coverAlt}>
+  <Fragment slot="links">
+    <p class="tags">{data.skills.join(" · ")}</p>
+    {(data.demoURL || data.repoURL) && (
+      <div class="links">
+        {data.demoURL && <a href={data.demoURL}>Live site</a>}
+        {data.repoURL && <a href={data.repoURL}>Source code</a>}
       </div>
-      <div class="animate text-2xl font-semibold text-black dark:text-white">
-        {project.data.title}
-      </div>
-      {(project.data.demoURL || project.data.repoURL) && (
-        <nav class="animate flex gap-1">
-          {project.data.demoURL && (
-            <Link href={project.data.demoURL} external>
-              demo
-            </Link>
-          )}
-          {project.data.demoURL && project.data.repoURL && (
-            <span>/</span>
-          )}
-          {project.data.repoURL && (
-            <Link href={project.data.repoURL} external>
-              repo
-            </Link>
-          )}
-        </nav>
-      )}
-    </div>
-    <article class="animate">
-      <Content />
-    </article>
-  </Container>
+    )}
+  </Fragment>
+  <article class="prose"><Content /></article>
 </PageLayout>

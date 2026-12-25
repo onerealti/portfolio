@@ -1,9 +1,6 @@
 {
   "name": "I2C",
   "category": "Hardware & Interfaces",
-  "level": "Advanced",
-  "profiles": [
-    "backend"
-  ],
-  "importance": 2
+  "importance": 2,
+  "resume": false
 }

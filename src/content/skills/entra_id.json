@@ -1,10 +1,5 @@
 {
   "name": "Entra ID (OIDC)",
-  "category": "Enterprise Infrastructure",
-  "profiles": [
-    "elm",
-    "infrastructure",
-    "backend"
-  ],
-  "importance": 0.4
+  "category": "Cloud & IAM",
+  "importance": 0.1
 }
