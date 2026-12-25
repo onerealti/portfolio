@@ -29,17 +29,17 @@
   },
   {
     "id": "acm_chapter_website",
-    "title": "MJCET ACM Chapter Website",
-    "description": "The official site of my college's ACM student chapter, with a content system officers can run themselves and tested, reversible deploys.",
+    "title": "ACM Chapter Website: Deployment & Operations",
+    "description": "The release pipeline, server security, backups and monitoring behind my college ACM chapter's official website.",
     "category": "project",
     "url": "/projects/acm_chapter_website",
     "date": "Dec 2026",
     "tags": [
-      "Next.js",
-      "Payload CMS",
-      "PostgreSQL",
       "GitHub Actions",
-      "Linux"
+      "Bash",
+      "Linux",
+      "PostgreSQL",
+      "Next.js"
     ]
   },
   {

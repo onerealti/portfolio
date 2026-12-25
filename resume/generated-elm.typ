@@ -39,10 +39,10 @@
 )
 
 #proj-item(
-  title: "MJCET ACM Chapter Website",
-  skills: ("Next.js", "Payload CMS", "PostgreSQL", "GitHub Actions", "Linux"),
+  title: "ACM Chapter Website: Deployment & Operations",
+  skills: ("GitHub Actions", "Bash", "Linux", "PostgreSQL", "Next.js"),
   date: "Dec 2026",
-  bullets: ("Built and deployed the chapter's official website as Vice-Tech Captain, using Next.js, Payload CMS and PostgreSQL.", "Set up GitHub Actions to deploy only commits that pass CI, with approval for production and automatic rollback on failed health checks.", "Added owner, editor and viewer roles so chapter officers can manage events, pages and people without server access.", "Automated nightly database and media backups, tested a database restore, and wrote the handover guide for future officers."),
+  bullets: ("Built a GitHub Actions pipeline that tests each commit, deploys it to staging, and requires approval for production.", "Wrote release scripts that back up the database, switch versions, check health, and roll back automatically if a release fails.", "Restricted the deploy SSH key to uploading a release, activating it and reading its status, so it cannot open a shell.", "Automated nightly backups and five-minute health checks with email alerts, tested a database restore, and wrote the handover guide."),
 )
 
 #proj-item(
