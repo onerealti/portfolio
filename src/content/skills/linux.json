@@ -3,10 +3,9 @@
   "category": "Systems",
   "level": "Expert",
   "profiles": [
+    "elm",
     "backend",
-    "distributed",
-    "infrastructure",
-    "ml"
+    "infrastructure"
   ],
   "importance": 1
 }

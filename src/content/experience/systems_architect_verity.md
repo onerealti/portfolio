@@ -10,6 +10,6 @@ bullets:
   - "Developing media provenance infrastructure using distributed storage systems including IPFS and Arweave."
   - "Building concurrent ingestion pipelines and immutable audit logging mechanisms for ML-based verification workflows."
 skills: ["C", "Python", "IPFS", "Arweave", "Git", "Docker", "PostgreSQL"]
-profiles: ["backend", "distributed", "ml", "infrastructure"]
+profiles: ["infrastructure", "backend"]
 importance: 4
 ---

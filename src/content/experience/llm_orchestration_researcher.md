@@ -9,6 +9,6 @@ bullets:
   - "Researching adaptive workload scheduling and hardware-aware resource allocation strategies for heterogeneous LLM inference systems."
   - "Exploring fault-tolerant orchestration approaches for distributed AI workloads across mixed compute environments."
 skills: ["Python", "Docker", "Kubernetes", "Linux", "Distributed Orchestration"]
-profiles: ["backend", "distributed", "ml", "infrastructure"]
-importance: 2
+profiles: ["infrastructure", "backend"]
+importance: 3
 ---

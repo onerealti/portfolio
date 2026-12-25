@@ -58,16 +58,16 @@
   v(2pt)
 
   // Headings styling
-  show heading: it => [
-    #v(4pt)
-    #text(
-      size: 11pt,
-      weight: "bold",
-      fill: rgb("#1e3a8a"), // Deep Blue
-    )[#it.body]
-    #v(1pt)
-    #line(length: 100%, stroke: 0.4pt + rgb("#cbd5e1"))
-    #v(2pt)
+  show heading: it => block(width: 100%, above: 10pt, below: 8pt, sticky: true)[
+    #stack(
+      spacing: 5pt,
+      text(
+        size: 11pt,
+        weight: "bold",
+        fill: rgb("#1e3a8a"), // Deep Blue
+      )[#it.body],
+      line(length: 100%, stroke: 0.4pt + rgb("#cbd5e1")),
+    )
   ]
 
   // Body content

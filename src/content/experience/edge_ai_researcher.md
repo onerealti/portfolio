@@ -12,6 +12,6 @@ bullets:
   - "Processed camera and sensor data continuously at 5–10 Hz with low-latency performance."
   - "Designed a stable execution loop enabling reliable operation over 4–6 hour field deployments."
 skills: ["Python", "TensorRT", "NVIDIA Jetson Nano", "Docker", "UART/Serial", "GPIO", "Linux"]
-profiles: ["backend", "distributed", "ml", "infrastructure"]
-importance: 1
+profiles: ["elm", "infrastructure", "backend"]
+importance: 2
 ---

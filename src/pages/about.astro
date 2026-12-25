@@ -9,7 +9,7 @@ import { ABOUT, SITE } from "@consts";
 const profiles = await getCollection("profile");
 const profile = profiles[0]?.data || {
   name: SITE.NAME,
-  title: "Systems Engineer",
+  title: "Cloud Infrastructure",
   summary: "Welcome to my portfolio.",
   certifications: [],
 };
@@ -40,10 +40,13 @@ skillsList.forEach(skill => {
           About Me
         </h3>
         <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          I am {profile.name}, an engineering student at Muffakham Jah College of Engineering & Technology (Osmania University) specializing in AI infrastructure, GPU cluster orchestration, and embedded edge AI systems. I work at the intersection of resource scheduling, hardware-aware resource allocation, and real-time inference pipelines.
+          I am {profile.name}. I take complex enterprise systems from design to working deployment, and I like the part where separate pieces have to work together: networks, sign-in, databases, backups and vendor software.
         </p>
         <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          My primary research and engineering focus is on optimizing computer vision pipelines using TensorRT on constrained compute environments (like NVIDIA Jetson platforms) and building resilient, multi-objective policy engines for heterogeneous LLM cluster orchestration.
+          A good example is my <Link href="/projects/enterprise_requirements_platform">recent deployment of IBM ELM 7.3</Link>. I designed the network so no server has its own public IP address, connected Microsoft Entra ID single sign-on to a private user directory, tested a restore from its database backups, and wrote the design and as-built documents.
+        </p>
+        <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
+          I am also studying mechanical engineering at Muffakham Jah College of Engineering & Technology (Osmania University), where I work on an agricultural robot and edge AI research.
         </p>
       </section>
 

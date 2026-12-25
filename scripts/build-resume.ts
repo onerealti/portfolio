@@ -72,6 +72,8 @@ const skillsList = fs.readdirSync(skillsDir)
   .filter(f => f.endsWith(".json"))
   .map(f => loadJSON<Skill>(path.join(skillsDir, f), SkillSchema));
 
+const defaultVariant = "elm"; // Also published as resume.pdf
+
 // Generate Typst code for a given profile variant
 function generateTypstMarkup(variant: string): string {
   // 1. Filter and sort experience
@@ -108,7 +110,7 @@ function generateTypstMarkup(variant: string): string {
 
 #show: resume.with(
   name: "${profile.name}",
-  title: "${profile.title} (${variant.charAt(0).toUpperCase() + variant.slice(1)} focus)",
+  title: "${profile.title}${variant === defaultVariant ? "" : ` (${variant.charAt(0).toUpperCase() + variant.slice(1)} focus)`}",
   email: "${profile.email}",
   phone: "${profile.phone}",
   website: "${profile.website}",
@@ -133,32 +135,6 @@ function generateTypstMarkup(variant: string): string {
 \n`;
   });
 
-  markup += `= EXPERIENCE\n`;
-  filteredExperience.forEach(exp => {
-    const bulletsStr = exp.bullets.map(b => `"${b.replace(/"/g, "\\\"")}"`).join(", ");
-    markup += `#exp-item(
-  company: "${exp.company}",
-  role: "${exp.role}",
-  location: "${exp.location}",
-  date: "${exp.dateStart} -- ${exp.dateEnd}",
-  bullets: (${bulletsStr}${exp.bullets.length === 1 ? "," : ""}),
-)
-\n`;
-  });
-
-  markup += `= PROJECTS\n`;
-  filteredProjects.forEach(proj => {
-    const bulletsStr = proj.bullets.map(b => `"${b.replace(/"/g, "\\\"")}"`).join(", ");
-    const skillsStr = proj.skills.map(s => `"${s}"`).join(", ");
-    markup += `#proj-item(
-  title: "${proj.title}",
-  skills: (${skillsStr}${proj.skills.length === 1 ? "," : ""}),
-  date: "${proj.date}",
-  bullets: (${bulletsStr}${proj.bullets.length === 1 ? "," : ""}),
-)
-\n`;
-  });
-
   const certifications = profile.certifications.filter(c => c.profiles.includes(variant));
   if (certifications.length > 0) {
     markup += `= CERTIFICATIONS\n`;
@@ -173,8 +149,34 @@ function generateTypstMarkup(variant: string): string {
     });
   }
 
+  markup += `= PROJECTS\n`;
+  filteredProjects.forEach(proj => {
+    const bulletsStr = proj.bullets.map(b => `"${b.replace(/"/g, "\\\"")}"`).join(", ");
+    const skillsStr = proj.skills.map(s => `"${s}"`).join(", ");
+    markup += `#proj-item(
+  title: "${proj.title}",
+  skills: (${skillsStr}${proj.skills.length === 1 ? "," : ""}),
+  date: "${proj.date}",
+  bullets: (${bulletsStr}${proj.bullets.length === 1 ? "," : ""}),
+)
+\n`;
+  });
+
+  markup += `= EXPERIENCE\n`;
+  filteredExperience.forEach(exp => {
+    const bulletsStr = exp.bullets.map(b => `"${b.replace(/"/g, "\\\"")}"`).join(", ");
+    markup += `#exp-item(
+  company: "${exp.company}",
+  role: "${exp.role}",
+  location: "${exp.location}",
+  date: "${exp.dateStart} -- ${exp.dateEnd}",
+  bullets: (${bulletsStr}${exp.bullets.length === 1 ? "," : ""}),
+)
+\n`;
+  });
+
   markup += `= TOOLS & METHODS\n`;
-  const categoryOrder = ["Languages", "Systems", "ML/Edge Computing", "Hardware & Interfaces"];
+  const categoryOrder = ["Enterprise Infrastructure", "Languages", "Systems", "ML/Edge Computing", "Hardware & Interfaces"];
   const sortedCategories = Object.keys(skillsByCategory).sort((a, b) => {
     return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
   });
@@ -195,8 +197,7 @@ function generateTypstMarkup(variant: string): string {
 }
 
 // Build all variants
-const variants = ["backend", "distributed", "ml", "infrastructure"];
-const defaultVariant = "distributed"; // The default resume is the distributed systems one
+const variants = [defaultVariant, "infrastructure", "backend"];
 
 console.log("🛠️  Generating Typst markup and compiling PDF resumes...");
 

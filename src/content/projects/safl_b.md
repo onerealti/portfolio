@@ -11,8 +11,8 @@ bullets:
   - "Validated structural load paths using Finite Element Analysis (FEA) under static vertical loads, bumps, and probe insertions with a minimum safety factor of 2.04."
   - "Integrated a local CNN weed classification model on NVIDIA Jetson Nano, achieving real-time inference (9.2 FPS) using TensorRT FP16 acceleration."
   - "Designed low-level kinematic control systems using an Arduino Due to orchestrate H-Bridge DC motor actuators and high-current ESCs."
-profiles: ["ml", "distributed", "infrastructure", "backend"]
-importance: 1
+profiles: ["elm", "infrastructure", "backend"]
+importance: 2
 draft: false
 ---
 ### Project Summary

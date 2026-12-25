@@ -10,17 +10,17 @@ export const SITE: Site = {
 
 export const HOME: Metadata = {
   TITLE: "Home",
-  DESCRIPTION: "Murtaza Ahmed - Systems & ML Infrastructure Engineer. Portfolio focusing on AI workloads scheduling, GPU cluster orchestration, and embedded systems.",
+  DESCRIPTION: "Murtaza Ahmed - cloud infrastructure, identity and systems integration. I take enterprise systems from design to working deployment.",
 };
 
 export const ABOUT: Metadata = {
   TITLE: "About",
-  DESCRIPTION: "Academic background, research work, and engineering competencies.",
+  DESCRIPTION: "What I do, plus my skills, education and certification.",
 };
 
 export const WORK: Metadata = {
   TITLE: "Work",
-  DESCRIPTION: "Professional roles, edge AI research positions, and software engineering experience.",
+  DESCRIPTION: "Infrastructure consulting, engineering research and software experience.",
 };
 
 export const RESUME: Metadata = {
@@ -35,7 +35,7 @@ export const BLOG: Metadata = {
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "Robotics systems integration, workspace provisioning pipelines, and software tools.",
+  DESCRIPTION: "Enterprise cloud deployment, robotics systems integration, and software tools.",
 };
 
 export const OPEN_SOURCE: Metadata = {
