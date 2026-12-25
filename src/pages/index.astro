@@ -1,153 +1,66 @@
 ---
-import { getCollection } from "astro:content";
-import Container from "@components/Container.astro";
-import PageLayout from "@layouts/PageLayout.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import Link from "@components/Link.astro";
-import { SITE, HOME, SOCIALS } from "@consts";
+import { getEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { NAV } from "@consts";
+import { getExperience, getProjects } from "@lib/content";
 
-// Fetch the profile
-const profiles = await getCollection("profile");
-const profile = profiles[0]?.data || {
-  name: SITE.NAME,
-  title: "Infrastructure Engineer",
-  summary: "Welcome to my portfolio.",
-  email: SITE.EMAIL,
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
-};
-
-// Fetch latest writing (blog)
-const writing = (await getCollection("writing"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf())
-  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
-
-// Fetch recent projects
-const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => (a.data.importance ?? 10) - (b.data.importance ?? 10))
-  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
-// Fetch experience
-const experiences = (await getCollection("experience"))
-  .sort((a, b) => (a.data.importance ?? 10) - (b.data.importance ?? 10))
-  .slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
+const { data: profile } = (await getEntry("profile", "me"))!;
+const featured = (await getProjects()).filter(({ data }) => data.bigTitle && data.cover);
+const experience = await getExperience();
 ---
 
-<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container>
-    <h4 class="animate font-semibold text-black dark:text-white">
-      Hi, I'm {profile.name} <span class="text-xl">👋🏻</span> 
-    </h4>
-    <div class="space-y-16">
-      <section>
-        <article>
-          <p class="animate text-lg font-medium text-neutral-600 dark:text-neutral-300">
-            {profile.title}
-          </p>
-          <p class="animate leading-relaxed">
-            {profile.summary}
-          </p>
+<BaseLayout title={`${profile.name} | ${profile.title}`} description={profile.summary}>
+  <div class="cover">
+    <header class="cover-menu">
+      <nav aria-label="Primary">
+        {NAV.map(({ label, href }) => <a href={href}>{label}</a>)}
+      </nav>
+      <div class="cover-social">
+        <a href={profile.github}>GitHub</a>
+        <a href={profile.linkedin}>LinkedIn</a>
+        <a href={`mailto:${profile.email}`}>Email</a>
+      </div>
+    </header>
+
+    <main class="cover-intro">
+      <h1>{profile.name}</h1>
+      <p class="role italic">{profile.title}</p>
+      <p class="summary">{profile.summary}</p>
+      <p class="actions"><a class="button" href="/resume.pdf">View resume</a></p>
+    </main>
+
+    <section aria-label="Featured projects">
+      {featured.map(({ id, data }) => (
+        <article class="feature">
+          <div class="feature-title" aria-hidden="true">{data.bigTitle}</div>
+          <div class="feature-meta italic"><span>Featured project</span><span>{data.date}</span></div>
+          <img src={data.cover} alt={data.coverAlt} width="1200" height="560" />
+          <h2><a href={`/projects/${id}`}>{data.title}</a></h2>
+          <p>{data.description}</p>
+          <p class="tags">{data.skills.join(" · ")}</p>
+          <a class="more" href={`/projects/${id}`} aria-label={`Read more about ${data.title}`}>Read more &rarr;</a>
         </article>
-      </section>
+      ))}
+    </section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Projects
-          </h5>
-          <Link href="/projects">
-            See all projects
-          </Link>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {projects.map(project => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Work Experience
-          </h5>
-          <Link href="/work">
-            See all work
-          </Link>
-        </div>
-        <ul class="flex flex-col space-y-6">
-          {experiences.map(entry => (
-            <li>
-              <div class="flex justify-between items-baseline flex-wrap gap-x-2">
-                <div class="font-semibold text-black dark:text-white text-base">
-                  {entry.data.role}
-                </div>
-                <div class="text-sm opacity-75">
-                  {entry.data.dateStart} - {entry.data.dateEnd}
-                </div>
-              </div>
-              <div class="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-                {entry.data.company} &bull; {entry.data.location}
-              </div>
-              {entry.data.bullets && (
-                <ul class="mt-2 list-disc list-inside text-sm space-y-1 opacity-80">
-                  {entry.data.bullets.slice(0, 2).map((bullet: string) => (
-                    <li>{bullet}</li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Latest writing
-          </h5>
-          <Link href="/blog">
-            See all posts
-          </Link>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {writing.map(post => (
-            <li>
-              <ArrowCard entry={post} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">
-          Let's Connect
-        </h5>
-        <article>
-          <p>
-            If you want to get in touch with me about infrastructure, DevOps, or IBM ELM work, feel free to reach out.
-          </p>
-        </article>
-        <ul class="flex flex-wrap gap-2">
-          {SOCIALS.map(SOCIAL => (
-            <li class="flex gap-x-2 text-nowrap">
-              <Link href={SOCIAL.HREF} external aria-label={`${profile.name} on ${SOCIAL.NAME}`}>
-                {SOCIAL.NAME}
-              </Link>
-              {"/"}
-            </li>
-          ))}
-          <li class="line-clamp-1">
-            <Link href={`mailto:${profile.email}`} aria-label={`Email ${profile.name}`}>
-              {profile.email}
-            </Link>
+    <aside>
+      <div class="side-head"><h2><em>Experience</em></h2><a href="/work">See all</a></div>
+      <ol class="side-list">
+        {experience.map(({ data }, i) => (
+          <li>
+            <div class="row"><span class="num" aria-hidden="true">{i + 1}</span><span>{data.dateStart} – {data.dateEnd}</span></div>
+            <h3>{data.role}</h3>
+            <p>{data.company}</p>
           </li>
-        </ul>
-      </section>
-    </div>
-  </Container>
-</PageLayout>
+        ))}
+      </ol>
+      {profile.certifications.map(cert => (
+        <div class="cert">
+          <p class="italic">Certified, {cert.date}</p>
+          <h2>{cert.name}</h2>
+          <a href={cert.url}>Verify on Credly</a>
+        </div>
+      ))}
+    </aside>
+  </div>
+</BaseLayout>

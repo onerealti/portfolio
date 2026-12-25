@@ -1,11 +1,5 @@
 {
   "name": "PostgreSQL",
   "category": "Databases",
-  "level": "Advanced",
-  "profiles": [
-    "elm",
-    "backend",
-    "infrastructure"
-  ],
   "importance": 4
 }

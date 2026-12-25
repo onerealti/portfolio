@@ -14,7 +14,6 @@ export const ProfileSchema = z.object({
     issuer: z.string(),
     date: z.string(),
     url: z.url(),
-    profiles: z.array(z.string()),
   })),
 });
 
@@ -27,7 +26,7 @@ export const ExperienceSchema = z.object({
   description: z.string().optional(),
   bullets: z.array(z.string()),
   skills: z.array(z.string()),
-  profiles: z.array(z.string()), // e.g. ["elm", "infrastructure", "backend"]
+  resume: z.boolean().optional().default(true), // show on the PDF resume
   importance: z.number().optional().default(10),
 });
 
@@ -48,10 +47,13 @@ export const ProjectSchema = z.object({
   description: z.string(),
   repoURL: z.url().optional(),
   demoURL: z.url().optional(),
+  bigTitle: z.string().optional(), // set with cover to feature on the homepage
+  cover: z.string().optional(),
+  coverAlt: z.string().optional(),
   date: z.string(),
   skills: z.array(z.string()),
   bullets: z.array(z.string()),
-  profiles: z.array(z.string()),
+  resume: z.boolean().optional().default(true), // show on the PDF resume
   importance: z.number().optional().default(10),
   draft: z.boolean().optional().default(false),
 });
@@ -59,8 +61,7 @@ export const ProjectSchema = z.object({
 export const SkillSchema = z.object({
   name: z.string(),
   category: z.string(), // e.g. "Languages", "Systems & Infrastructure", "ML & AI Infrastructure", "Tools"
-  level: z.string().optional(),
-  profiles: z.array(z.string()),
+  resume: z.boolean().optional().default(true), // show on the PDF resume
   importance: z.number().optional().default(10),
 });
 

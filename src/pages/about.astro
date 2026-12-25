@@ -1,162 +1,58 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
-import { ABOUT, SITE } from "@consts";
+import { getSkills } from "@lib/content";
 
-// Load content
-const profiles = await getCollection("profile");
-const profile = profiles[0]?.data || {
-  name: SITE.NAME,
-  title: "Infrastructure Engineer",
-  summary: "Welcome to my portfolio.",
-  certifications: [],
-};
-
-const educationList = (await getCollection("education"))
-  .sort((a, b) => (a.data.importance ?? 10) - (b.data.importance ?? 10));
-
-const skillsList = (await getCollection("skills"))
-  .sort((a, b) => (a.data.importance ?? 10) - (b.data.importance ?? 10));
-
-// Group skills by category
-const skillsByCategory: Record<string, typeof skillsList> = {};
-skillsList.forEach(skill => {
-  const cat = skill.data.category;
-  if (!skillsByCategory[cat]) {
-    skillsByCategory[cat] = [];
-  }
-  skillsByCategory[cat].push(skill);
-});
+const { data: profile } = (await getEntry("profile", "me"))!;
+const education = await getCollection("education");
+const skills = Map.groupBy(await getSkills(), ({ data }) => data.category);
 ---
 
-<PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
-  <Container>
-    <div class="space-y-12">
-      <!-- Intro Section -->
-      <section class="animate space-y-4">
-        <h3 class="font-semibold text-black dark:text-white text-2xl">
-          About Me
-        </h3>
-        <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          I am {profile.name}, an infrastructure engineer. I design, deploy and operate cloud and Linux infrastructure, including networking, identity and access management (IAM), CI/CD, databases, and backup and recovery.
-        </p>
-        <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          I recently <Link href="/projects/enterprise_requirements_platform">deployed IBM ELM 7.3 on Huawei Cloud</Link>, with private subnets, single sign-on (SSO) through Microsoft Entra ID, and tested database backups. I also built <Link href="/projects/acm_chapter_website">CI/CD with automated rollback on shared hosting</Link> for my ACM student chapter.
-        </p>
-        <p class="leading-relaxed text-neutral-800 dark:text-neutral-300">
-          My long-term ambition is robotics and physical AI, which is the focus of my startup, Verigense Dynamics.
-        </p>
-      </section>
+<PageLayout title="About" eyebrow={profile.title} description={profile.summary}>
+  <section class="section prose">
+    <p>
+      I recently <a href="/projects/enterprise_requirements_platform">deployed IBM ELM 7.3 on Huawei Cloud</a>, with private subnets, single sign-on (SSO) through Microsoft Entra ID, and tested database backups. I also built <a href="/projects/acm_chapter_website">CI/CD with automated rollback on shared hosting</a> for my college's ACM student society.
+    </p>
+    <p>My long-term ambition is robotics and physical AI, which is the focus of my startup, Verigense Dynamics.</p>
+  </section>
 
-      <!-- Skills Section -->
-      <section class="animate space-y-6">
-        <h4 class="font-semibold text-black dark:text-white text-xl">
-          Technical Skills
-        </h4>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {Object.entries(skillsByCategory).map(([category, skills]) => (
-            <div class="border border-black/10 dark:border-white/10 rounded-lg p-4 bg-neutral-50 dark:bg-neutral-900/50">
-              <h5 class="font-bold text-neutral-900 dark:text-neutral-100 border-b border-black/10 dark:border-white/10 pb-2 mb-3">
-                {category}
-              </h5>
-              <div class="flex flex-wrap gap-2">
-                {skills.map(skill => (
-                  <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200" title={skill.data.level}>
-                    {skill.data.name}
-                    {skill.data.level && (
-                      <span class="text-[10px] font-normal text-neutral-500 ml-1">
-                        ({skill.data.level})
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+  <section class="section">
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      {[...skills].map(([category, items]) => (
+        <div>
+          <dt>{category}</dt>
+          <dd>{items.map(({ data }) => data.name).join(", ")}</dd>
         </div>
-      </section>
+      ))}
+    </dl>
+  </section>
 
-      <!-- Education Section -->
-      <section class="animate space-y-6">
-        <h4 class="font-semibold text-black dark:text-white text-xl">
-          Education
-        </h4>
-        <div class="space-y-6">
-          {educationList.map(edu => (
-            <div class="border-l-2 border-neutral-300 dark:border-neutral-700 pl-4 space-y-2">
-              <div class="flex justify-between items-baseline flex-wrap gap-x-2">
-                <h5 class="font-semibold text-black dark:text-white text-lg">
-                  {edu.data.institution}
-                </h5>
-                <span class="text-sm text-neutral-600 dark:text-neutral-400">
-                  {edu.data.dateStart ? `${edu.data.dateStart} - ` : ""}{edu.data.dateEnd}
-                </span>
-              </div>
-              <div class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-                {edu.data.degree}
-                {edu.data.fieldOfStudy && ` in ${edu.data.fieldOfStudy}`}
-                {edu.data.gpa && ` • GPA: ${edu.data.gpa}`}
-              </div>
-              <div class="text-sm opacity-80 mt-1">
-                {edu.body}
-              </div>
-              {edu.data.details && (
-                <ul class="list-disc list-inside text-sm space-y-1 opacity-80 mt-2">
-                  {edu.data.details.map((detail: string) => (
-                    <li>{detail}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+  <section class="section">
+    <h2>Certification</h2>
+    {profile.certifications.map(cert => (
+      <div class="entry">
+        <div class="row"><h3>{cert.name}</h3><span class="italic">{cert.date}</span></div>
+        <p>{cert.issuer} &middot; <a href={cert.url}>Verify on Credly</a></p>
+      </div>
+    ))}
+  </section>
 
-      <!-- Certifications Section -->
-      {profile.certifications.length > 0 && (
-        <section class="animate space-y-6">
-          <h4 class="font-semibold text-black dark:text-white text-xl">
-            Certifications
-          </h4>
-          <div class="space-y-4">
-            {profile.certifications.map(cert => (
-              <div class="border-l-2 border-neutral-300 dark:border-neutral-700 pl-4 space-y-1">
-                <div class="flex justify-between items-baseline flex-wrap gap-x-2">
-                  <h5 class="font-bold text-neutral-900 dark:text-neutral-100 text-base">
-                    {cert.name}
-                  </h5>
-                  <span class="text-xs text-neutral-500 dark:text-neutral-400">{cert.date}</span>
-                </div>
-                <p class="text-sm text-neutral-700 dark:text-neutral-300">
-                  {cert.issuer} &bull; <Link href={cert.url} external aria-label={`Verify ${cert.name} on Credly`}>Verify on Credly</Link>
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <!-- Honors & Awards Section -->
-      <section class="animate space-y-6">
-        <h4 class="font-semibold text-black dark:text-white text-xl">
-          Honors & Awards
-        </h4>
-        <div class="space-y-4">
-          <div class="border-l-2 border-neutral-300 dark:border-neutral-700 pl-4 space-y-1">
-            <div class="flex justify-between items-baseline flex-wrap gap-x-2">
-              <h5 class="font-bold text-neutral-900 dark:text-neutral-100 text-base">
-                1st Place - MAKEFORHYDERABAD Makeathon
-              </h5>
-              <span class="text-xs text-neutral-500 dark:text-neutral-400">Dec 2025</span>
-            </div>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">
-              Awarded first place for autonomous robotics systems integration, demonstrating deterministic multi-joint motor control and noise stabilization on a four-legged agricultural robot.
-            </p>
-          </div>
-        </div>
-      </section>
+  <section class="section">
+    <h2>Award</h2>
+    <div class="entry">
+      <div class="row"><h3>1st place, MAKEFORHYDERABAD Makeathon</h3><span class="italic">May 2026</span></div>
+      <p>Won with the five-person <a href="/projects/safl_b">Smart Agri Four-Legged Bot</a> team, where I led electronics, control software and edge ML.</p>
     </div>
-  </Container>
+  </section>
+
+  <section class="section">
+    <h2>Education</h2>
+    {education.map(({ data }) => (
+      <div class="entry">
+        <div class="row"><h3>{data.degree}{data.fieldOfStudy && ` in ${data.fieldOfStudy}`}</h3><span class="italic">{data.dateEnd}</span></div>
+        <p>{data.institution}</p>
+      </div>
+    ))}
+  </section>
 </PageLayout>

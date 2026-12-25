@@ -1,7 +1,6 @@
 {
   "name": "NVIDIA Jetson Nano",
   "category": "ML/Edge Computing",
-  "level": "Advanced",
-  "profiles": [],
-  "importance": 2
+  "importance": 2,
+  "resume": false
 }

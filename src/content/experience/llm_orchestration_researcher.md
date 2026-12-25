@@ -5,10 +5,7 @@ location: "Hyderabad, TG"
 dateStart: "March 2026"
 dateEnd: "Present"
 bullets:
-  - "Design and implementation of an Adaptive Multi-Objective Policy Engine for Resilient Orchestration in Heterogeneous LLM Clusters."
-  - "Researching adaptive workload scheduling and hardware-aware resource allocation strategies for heterogeneous LLM inference systems."
-  - "Exploring fault-tolerant orchestration approaches for distributed AI workloads across mixed compute environments."
+  - "Researching workload scheduling, resource allocation and fault tolerance for LLM inference on mixed-hardware clusters."
 skills: ["Python", "Docker", "Kubernetes", "Linux", "Distributed Orchestration"]
-profiles: ["infrastructure", "backend"]
 importance: 3
 ---

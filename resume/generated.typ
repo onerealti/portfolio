@@ -9,17 +9,33 @@
   website: "https://murtaza.rocks",
   github: "https://github.com/onerealti",
   linkedin: "https://www.linkedin.com/in/murahmed",
-  summary: "I design, deploy and operate cloud and Linux infrastructure: networking, identity and access management (IAM), CI/CD, databases, and backup and recovery. Recent work includes an IBM ELM (DOORS Next) deployment on Huawei Cloud and a CI/CD pipeline for my ACM chapter's website.",
+  summary: "I design, deploy and operate cloud and Linux infrastructure: networking, identity and access management (IAM), CI/CD, databases, and backup and recovery.",
 )
 
-= EDUCATION
-#edu-item(
-  institution: "Muffakham Jah College of Engineering & Technology (Osmania University)",
-  degree: "Bachelor of Engineering in Mechanical Engineering",
-  location: "Hyderabad, TG",
-  date: "May 2028",
-  gpa: "",
-  details: ("Relevant Coursework: Scientific Computing, Embedded Systems Programming, System Modeling & Simulation",),
+= TECHNICAL SKILLS
+#skill-category(
+  category: "Cloud & IAM",
+  items: ("Huawei Cloud", "Entra ID (OIDC)", "OpenLDAP"),
+)
+#skill-category(
+  category: "DevOps",
+  items: ("GitHub Actions (CI/CD)", "Docker", "Git"),
+)
+#skill-category(
+  category: "Operating Systems",
+  items: ("RHEL", "Linux"),
+)
+#skill-category(
+  category: "Databases",
+  items: ("IBM Db2", "PostgreSQL"),
+)
+#skill-category(
+  category: "Enterprise Applications",
+  items: ("IBM ELM / DOORS Next", "WebSphere Liberty"),
+)
+#skill-category(
+  category: "Languages",
+  items: ("C", "Python", "Bash"),
 )
 
 = CERTIFICATIONS
@@ -47,9 +63,9 @@
 
 #proj-item(
   title: "Smart Agri Four-Legged Bot (SAFL-B)",
-  skills: ("C", "Python", "TensorRT", "NVIDIA Jetson Nano", "Arduino Due", "SolidWorks", "FEA", "UART/Serial"),
+  skills: ("Jetson Nano", "TensorRT", "Python", "C"),
   date: "May 2026",
-  bullets: ("Awarded 1st Place at the city-wide MAKEFORHYDERABAD Makeathon (organized by Titan & SIT Hyderabad) for autonomous robotics integration.", "Designed a hybrid 3mm steel chassis and custom 3D-printed modular articulated planar legs featuring passive compliance and internal wire routing channels.", "Validated structural load paths using Finite Element Analysis (FEA) under static vertical loads, bumps, and probe insertions with a minimum safety factor of 2.04.", "Integrated a local CNN weed classification model on NVIDIA Jetson Nano, achieving real-time inference (9.2 FPS) using TensorRT FP16 acceleration.", "Designed low-level kinematic control systems using an Arduino Due to orchestrate H-Bridge DC motor actuators and high-current ESCs."),
+  bullets: ("Led electronics, control software and edge ML in a five-person team that won 1st place at the MAKEFORHYDERABAD Makeathon.", "Deployed CNN weed classification on an NVIDIA Jetson Nano with TensorRT (FP16), alongside Arduino Due motor control and soil sensing."),
 )
 
 = EXPERIENCE
@@ -66,32 +82,32 @@
   role: "Undergraduate Research Assistant (Edge AI Systems)",
   location: "Hyderabad, TG",
   date: "Dec 2025 -- Present",
-  bullets: ("Selected for an institution-funded R&D program under faculty supervision.", "Built a complete edge AI system on NVIDIA Jetson Nano 4GB Developer Kit, integrating an IMX719 camera and soil sensors for real-time field operation.", "Developed the on-device inference pipeline and executed real-time inference under compute and memory constraints.", "Achieved 40–70 ms latency (14–20 FPS) using TensorRT (FP16) optimization.", "Processed camera and sensor data continuously at 5–10 Hz with low-latency performance.", "Designed a stable execution loop enabling reliable operation over 4–6 hour field deployments."),
+  bullets: ("Built an edge AI system on an NVIDIA Jetson Nano, running TensorRT-optimised inference on live camera and soil sensor data during 4–6 hour field runs.",),
 )
 
-= TECHNICAL SKILLS
-#skill-category(
-  category: "Cloud & IAM",
-  items: ("Huawei Cloud", "Entra ID (OIDC)", "OpenLDAP"),
+#exp-item(
+  company: "Department of Mechanical Engineering (MJCET)",
+  role: "Undergraduate Researcher (R&D Program)",
+  location: "Hyderabad, TG",
+  date: "March 2026 -- Present",
+  bullets: ("Researching workload scheduling, resource allocation and fault tolerance for LLM inference on mixed-hardware clusters.",),
 )
-#skill-category(
-  category: "DevOps",
-  items: ("GitHub Actions (CI/CD)", "Docker", "Kubernetes", "Git"),
+
+#exp-item(
+  company: "Verigense Dynamics",
+  role: "Founder",
+  location: "Hyderabad, TG",
+  date: "July 2025 -- Present",
+  bullets: ("Founded a startup focused on robotics and physical AI.",),
 )
-#skill-category(
-  category: "Operating Systems",
-  items: ("RHEL", "Linux"),
-)
-#skill-category(
-  category: "Databases",
-  items: ("IBM Db2", "PostgreSQL"),
-)
-#skill-category(
-  category: "Enterprise Applications",
-  items: ("IBM ELM / DOORS Next", "WebSphere Liberty"),
-)
-#skill-category(
-  category: "Languages",
-  items: ("C", "Python", "Bash"),
+
+= EDUCATION
+#edu-item(
+  institution: "Muffakham Jah College of Engineering & Technology (Osmania University)",
+  degree: "Bachelor of Engineering in Mechanical Engineering",
+  location: "Hyderabad, TG",
+  date: "May 2028",
+  gpa: "",
+  details: ("Relevant Coursework: Scientific Computing, Embedded Systems Programming, System Modeling & Simulation",),
 )
 

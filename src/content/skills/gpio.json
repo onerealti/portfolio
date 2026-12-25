@@ -1,9 +1,6 @@
 {
   "name": "GPIO",
   "category": "Hardware & Interfaces",
-  "level": "Advanced",
-  "profiles": [
-    "backend"
-  ],
-  "importance": 3
+  "importance": 3,
+  "resume": false
 }

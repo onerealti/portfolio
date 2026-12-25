@@ -1,10 +1,5 @@
 {
   "name": "Huawei Cloud",
   "category": "Cloud & IAM",
-  "profiles": [
-    "elm",
-    "infrastructure",
-    "backend"
-  ],
   "importance": 0.0
 }

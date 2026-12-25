@@ -1,11 +1,5 @@
 {
   "name": "Git",
   "category": "DevOps",
-  "level": "Expert",
-  "profiles": [
-    "elm",
-    "backend",
-    "infrastructure"
-  ],
   "importance": 5
 }

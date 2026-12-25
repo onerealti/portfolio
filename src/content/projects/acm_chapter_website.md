@@ -3,6 +3,9 @@ title: "CI/CD on Shared Hosting: ACM Chapter Website"
 description: "CI/CD, automated rollback, RBAC and monitoring for a Next.js and PostgreSQL site, built on the basic shared hosting my ACM chapter already had."
 repoURL: "https://github.com/mjcet-acm/acm-website"
 demoURL: "https://mjcet.acm.org/"
+bigTitle: "CI/CD"
+cover: "/covers/acm.svg"
+coverAlt: "Pipeline diagram: test, staging, approval, backup, then release, with a health check that rolls back a failed release."
 date: "Dec 2026"
 skills: ["GitHub Actions", "Bash", "Linux", "PostgreSQL", "Next.js"]
 bullets:
@@ -10,7 +13,6 @@ bullets:
   - "Automated rollback, health checks and pre-deployment backups in Bash, on shared cPanel hosting without Docker or root access."
   - "Implemented role-based access control (RBAC) and a least-privilege SSH deploy key restricted to release commands."
   - "Set up uptime monitoring and nightly PostgreSQL backups, tested a restore, and wrote the operations runbook."
-profiles: ["elm", "infrastructure", "backend"]
 importance: 2
 draft: false
 ---

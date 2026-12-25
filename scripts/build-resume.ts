@@ -72,13 +72,10 @@ const skillsList = fs.readdirSync(skillsDir)
   .filter(f => f.endsWith(".json"))
   .map(f => loadJSON<Skill>(path.join(skillsDir, f), SkillSchema));
 
-const defaultVariant = "elm"; // Also published as resume.pdf
-
-// Generate Typst code for a given profile variant
-function generateTypstMarkup(variant: string): string {
+function generateTypstMarkup(): string {
   // 1. Filter and sort experience
   const filteredExperience = experienceList
-    .filter(e => e.profiles.includes(variant))
+    .filter(e => e.resume)
     .sort((a, b) => (a.importance ?? 10) - (b.importance ?? 10));
 
   // 2. Filter and sort education (all are global, sort by importance)
@@ -87,12 +84,12 @@ function generateTypstMarkup(variant: string): string {
 
   // 3. Filter and sort projects
   const filteredProjects = projectsList
-    .filter(p => p.profiles.includes(variant))
+    .filter(p => p.resume)
     .sort((a, b) => (a.importance ?? 10) - (b.importance ?? 10));
 
   // 4. Filter and sort skills, grouped by category
   const filteredSkills = skillsList
-    .filter(s => s.profiles.includes(variant))
+    .filter(s => s.resume)
     .sort((a, b) => (a.importance ?? 10) - (b.importance ?? 10));
 
   // Group skills by category
@@ -110,7 +107,7 @@ function generateTypstMarkup(variant: string): string {
 
 #show: resume.with(
   name: "${profile.name}",
-  title: "${profile.title}${variant === "backend" ? " (Backend focus)" : ""}",
+  title: "${profile.title}",
   email: "${profile.email}",
   phone: "${profile.phone}",
   website: "${profile.website}",
@@ -119,23 +116,27 @@ function generateTypstMarkup(variant: string): string {
   summary: "${profile.summary}",
 )
 
-= EDUCATION
 `;
 
-  sortedEducation.forEach(edu => {
-    const detailsStr = edu.details ? edu.details.map(d => `"${d.replace(/"/g, "\\\"")}"`).join(", ") : "";
-    markup += `#edu-item(
-  institution: "${edu.institution}",
-  degree: "${edu.degree}${edu.fieldOfStudy ? ` in ${edu.fieldOfStudy}` : ""}",
-  location: "${edu.location}",
-  date: "${edu.dateStart ? `${edu.dateStart} -- ` : ""}${edu.dateEnd}",
-  gpa: "${edu.gpa ?? ""}",
-  details: (${detailsStr}${edu.details && edu.details.length === 1 ? "," : ""}),
-)
-\n`;
+  markup += `= TECHNICAL SKILLS\n`;
+  const categoryOrder = ["Cloud & IAM", "DevOps", "Operating Systems", "Databases", "Enterprise Applications", "Languages", "ML/Edge Computing", "Hardware & Interfaces"];
+  const sortedCategories = Object.keys(skillsByCategory).sort((a, b) => {
+    return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
   });
 
-  const certifications = profile.certifications.filter(c => c.profiles.includes(variant));
+  for (const category of sortedCategories) {
+    const items = skillsByCategory[category];
+    if (!items) continue;
+    const itemsStr = items.map(i => `"${i}"`).join(", ");
+    markup += `#skill-category(
+  category: "${category}",
+  items: (${itemsStr}${items.length === 1 ? "," : ""}),
+)
+`;
+  }
+  markup += `\n`;
+
+  const certifications = profile.certifications;
   if (certifications.length > 0) {
     markup += `= CERTIFICATIONS\n`;
     certifications.forEach(cert => {
@@ -175,58 +176,26 @@ function generateTypstMarkup(variant: string): string {
 \n`;
   });
 
-  markup += `= TECHNICAL SKILLS\n`;
-  const categoryOrder = ["Cloud & IAM", "DevOps", "Operating Systems", "Databases", "Enterprise Applications", "Languages", "ML/Edge Computing", "Hardware & Interfaces"];
-  const sortedCategories = Object.keys(skillsByCategory).sort((a, b) => {
-    return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
-  });
-
-  for (const category of sortedCategories) {
-    const items = skillsByCategory[category];
-    if (!items) continue;
-    const itemsStr = items.map(i => `"${i}"`).join(", ");
-    markup += `#skill-category(
-  category: "${category}",
-  items: (${itemsStr}${items.length === 1 ? "," : ""}),
+  markup += `= EDUCATION\n`;
+  sortedEducation.forEach(edu => {
+    const detailsStr = edu.details ? edu.details.map(d => `"${d.replace(/"/g, "\\\"")}"`).join(", ") : "";
+    markup += `#edu-item(
+  institution: "${edu.institution}",
+  degree: "${edu.degree}${edu.fieldOfStudy ? ` in ${edu.fieldOfStudy}` : ""}",
+  location: "${edu.location}",
+  date: "${edu.dateStart ? `${edu.dateStart} -- ` : ""}${edu.dateEnd}",
+  gpa: "${edu.gpa ?? ""}",
+  details: (${detailsStr}${edu.details && edu.details.length === 1 ? "," : ""}),
 )
-`;
-  }
-  markup += `\n`;
+\n`;
+  });
 
   return markup;
 }
 
-// Build all variants
-const variants = [defaultVariant, "infrastructure", "backend"];
+const typstPath = path.join(RESUME_DIR, "generated.typ");
+fs.writeFileSync(typstPath, generateTypstMarkup(), "utf-8");
 
-console.log("🛠️  Generating Typst markup and compiling PDF resumes...");
-
-variants.forEach(variant => {
-  try {
-    const markup = generateTypstMarkup(variant);
-    const typstPath = path.join(RESUME_DIR, `generated-${variant}.typ`);
-    
-    // Write Typst markup
-    fs.writeFileSync(typstPath, markup, "utf-8");
-    console.log(`  ✅ Generated Typst file for: ${variant}`);
-
-    // Compile Typst to PDF using local typst binary or system typst
-    const pdfPath = path.join(PUBLIC_DIR, `resume-${variant}.pdf`);
-    const binPath = fs.existsSync("./bin/typst") ? "./bin/typst" : (fs.existsSync("./bin/typst.exe") ? ".\\bin\\typst.exe" : "typst");
-    const typstCmd = `${binPath} compile --font-path ./AGPro "${typstPath}" "${pdfPath}"`;
-    execSync(typstCmd, { stdio: "inherit" });
-    console.log(`  📄 Compiled PDF for: ${variant} -> public/resume-${variant}.pdf`);
-
-    // If this is the default variant, copy it to resume.typ and resume.pdf
-    if (variant === defaultVariant) {
-      fs.writeFileSync(path.join(RESUME_DIR, "generated.typ"), markup, "utf-8");
-      fs.copyFileSync(pdfPath, path.join(PUBLIC_DIR, "resume.pdf"));
-      console.log(`  🌟 Set as default: public/resume.pdf`);
-    }
-  } catch (err: unknown) {
-    console.error(`❌ Failed to compile resume for variant: ${variant}`);
-    console.error(err instanceof Error ? err.message : String(err));
-  }
-});
-
-console.log("\n✨ Resume compilation complete!");
+const typst = fs.existsSync("./bin/typst") ? "./bin/typst" : "typst";
+execSync(`${typst} compile --font-path ./AGPro "${typstPath}" "${path.join(PUBLIC_DIR, "resume.pdf")}"`, { stdio: "inherit" });
+console.log("📄 Built public/resume.pdf");

@@ -1,11 +1,5 @@
 {
   "name": "Docker",
   "category": "DevOps",
-  "level": "Advanced",
-  "profiles": [
-    "elm",
-    "backend",
-    "infrastructure"
-  ],
   "importance": 3
 }

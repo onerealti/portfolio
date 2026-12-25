@@ -1,6 +1,9 @@
 ---
 title: "IBM ELM (DOORS Next) Deployment on Huawei Cloud"
 description: "Three-tier cloud deployment of IBM Engineering Lifecycle Management 7.3 for an engineering consultancy, with SSO, network segmentation and tested backups."
+bigTitle: "ELM"
+cover: "/covers/elm.svg"
+coverAlt: "Architecture diagram: users reach a load balancer, then private application servers and a private Db2 database, with Entra ID sign-in, a firewall for outbound traffic and encrypted backups."
 date: "Dec 2026"
 skills: ["Huawei Cloud", "IBM Db2", "WebSphere Liberty", "Entra ID", "OpenLDAP"]
 bullets:
@@ -9,7 +12,6 @@ bullets:
   - "Centralised application egress through a cloud firewall and NAT gateway, and isolated the database subnet from the internet."
   - "Automated encrypted Db2 backups with 15-minute log archiving, and validated recovery with a test restore and roll-forward."
   - "Authored the high-level design (HLD), low-level design (LLD) and as-built documentation."
-profiles: ["elm", "infrastructure", "backend"]
 importance: 1
 draft: false
 ---
